@@ -13,12 +13,6 @@
         "tab": "Documentation",
         "groups": [
           {
-            "group": "Welcome",
-            "pages": [
-              "index"
-            ]
-          },
-          {
             "group": "Getting Started",
             "pages": [
               "getting-started/intro",
