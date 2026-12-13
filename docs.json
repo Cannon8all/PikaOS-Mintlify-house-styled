@@ -1,0 +1,143 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "name": "PikaOS Documentation",
+  "theme": "palm",
+  "colors": {
+    "primary": "#2C6E7F",
+    "light": "#7FD4C1",
+    "dark": "#1F4E5A"
+  },
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Welcome",
+            "pages": [
+              "index"
+            ]
+          },
+          {
+            "group": "Getting Started",
+            "pages": [
+              "getting-started",
+              "getting-started/bios-checklist",
+              "getting-started/editions",
+              "getting-started/intro"
+            ]
+          },
+          {
+            "group": "Installation",
+            "pages": [
+              "installation",
+              "installation/dual-boot-windows",
+              "installation/guided-install",
+              "installation/overview",
+              "installation/post-install",
+              "installation/prepare-usb-and-boot"
+            ]
+          },
+          {
+            "group": "System Basics",
+            "pages": [
+              "system-basics",
+              "system-basics/kernel-manager",
+              "system-basics/pika-paste",
+              "system-basics/pika-welcome",
+              "system-basics/pikaos-device-manager",
+              "system-basics/pikman-cli",
+              "system-basics/pikman-gui",
+              "system-basics/repositories"
+            ]
+          },
+          {
+            "group": "Hardware and Drivers",
+            "pages": [
+              "hardware-and-drivers",
+              "hardware-and-drivers/intel-amd-drivers",
+              "hardware-and-drivers/nvidia-580-legacy-setup",
+              "hardware-and-drivers/nvidia-drivers"
+            ]
+          },
+          {
+            "group": "Gaming",
+            "pages": [
+              "gaming",
+              "gaming/amd-fsr4-switcher",
+              "gaming/falcon-gamemode",
+              "gaming/falcond",
+              "gaming/gaming-on-pikaos",
+              "gaming/nvidia-dlss-switcher"
+            ]
+          },
+          {
+            "group": "Customization",
+            "pages": [
+              "customization",
+              "customization/gnome-layouts"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides",
+              "guides/3rd-party-debian-repos",
+              "guides/automount-disks",
+              "guides/chrooting-from-a-live-iso",
+              "guides/cups-printers",
+              "guides/dualsense-controller-fix",
+              "guides/hyprland-guide",
+              "guides/niri-guide",
+              "guides/noctalia-hyprland",
+              "guides/noctalia-niri",
+              "guides/secure-boot",
+              "guides/snapper-btrfs",
+              "guides/winboat"
+            ]
+          },
+          {
+            "group": "Common Faults",
+            "pages": [
+              "common-faults",
+              "common-faults/blender-title-bars",
+              "common-faults/booster-scsi-luks-crash",
+              "common-faults/common-troubleshooting-steps",
+              "common-faults/gtk3-themes-dont-stick",
+              "common-faults/kwin-ra24-freezing",
+              "common-faults/lact-stuttering",
+              "common-faults/nvidia-gtk-gsk-crash",
+              "common-faults/suspend-wake-fix"
+            ]
+          },
+          {
+            "group": "Advanced and Internals",
+            "pages": [
+              "advanced-and-internals",
+              "advanced-and-internals/additions",
+              "advanced-and-internals/bootloader-and-initramfs",
+              "advanced-and-internals/default-configuration",
+              "advanced-and-internals/what-pikaos-changes-from-debian"
+            ]
+          },
+          {
+            "group": "Getting Involved",
+            "pages": [
+              "getting-involved",
+              "getting-involved/documentation-guidelines",
+              "getting-involved/feedback",
+              "getting-involved/overview",
+              "getting-involved/translate-weblate"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "footer": {
+    "socials": {
+      "github": "https://github.com/PikaOS-Linux",
+      "website": "https://pika-os.com"
+    }
+  }
+}
