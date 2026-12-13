@@ -4,7 +4,7 @@ Mintlify-formatted documentation for PikaOS, converted from the PikaOS Wiki.js e
 
 ## Structure
 
-- `docs.json` — Mintlify site config and navigation (10 sections, 63 pages)
+- `docs.json` — Mintlify site config and navigation (10 sections, 53 pages)
 - `index.mdx` — documentation home page
 - One folder per section (`getting-started/`, `installation/`, `system-basics/`,
   `hardware-and-drivers/`, `gaming/`, `customization/`, `guides/`, `common-faults/`,

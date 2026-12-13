@@ -21,88 +21,80 @@
           {
             "group": "Getting Started",
             "pages": [
-              "getting-started",
-              "getting-started/bios-checklist",
+              "getting-started/intro",
               "getting-started/editions",
-              "getting-started/intro"
+              "getting-started/bios-checklist"
             ]
           },
           {
             "group": "Installation",
             "pages": [
-              "installation",
-              "installation/dual-boot-windows",
-              "installation/guided-install",
               "installation/overview",
+              "installation/prepare-usb-and-boot",
+              "installation/guided-install",
               "installation/post-install",
-              "installation/prepare-usb-and-boot"
+              "installation/dual-boot-windows"
             ]
           },
           {
             "group": "System Basics",
             "pages": [
-              "system-basics",
-              "system-basics/kernel-manager",
-              "system-basics/pika-paste",
-              "system-basics/pika-welcome",
-              "system-basics/pikaos-device-manager",
               "system-basics/pikman-cli",
               "system-basics/pikman-gui",
-              "system-basics/repositories"
+              "system-basics/repositories",
+              "system-basics/pika-welcome",
+              "system-basics/kernel-manager",
+              "system-basics/pika-paste",
+              "system-basics/pikaos-device-manager"
             ]
           },
           {
             "group": "Hardware and Drivers",
             "pages": [
-              "hardware-and-drivers",
+              "hardware-and-drivers/nvidia-drivers",
               "hardware-and-drivers/intel-amd-drivers",
-              "hardware-and-drivers/nvidia-580-legacy-setup",
-              "hardware-and-drivers/nvidia-drivers"
+              "hardware-and-drivers/nvidia-580-legacy-setup"
             ]
           },
           {
             "group": "Gaming",
             "pages": [
-              "gaming",
-              "gaming/amd-fsr4-switcher",
-              "gaming/falcon-gamemode",
-              "gaming/falcond",
               "gaming/gaming-on-pikaos",
-              "gaming/nvidia-dlss-switcher"
+              "gaming/falcond",
+              "gaming/falcon-gamemode",
+              "gaming/nvidia-dlss-switcher",
+              "gaming/amd-fsr4-switcher"
             ]
           },
           {
             "group": "Customization",
             "pages": [
-              "customization",
               "customization/gnome-layouts"
             ]
           },
           {
             "group": "Guides",
             "pages": [
-              "guides",
               "guides/3rd-party-debian-repos",
               "guides/automount-disks",
-              "guides/chrooting-from-a-live-iso",
               "guides/cups-printers",
-              "guides/dualsense-controller-fix",
-              "guides/hyprland-guide",
-              "guides/niri-guide",
-              "guides/noctalia-hyprland",
-              "guides/noctalia-niri",
               "guides/secure-boot",
               "guides/snapper-btrfs",
-              "guides/winboat"
+              "guides/chrooting-from-a-live-iso",
+              "guides/winboat",
+              "guides/hyprland-guide",
+              "guides/noctalia-hyprland",
+              "guides/niri-guide",
+              "guides/noctalia-niri",
+              "guides/dualsense-controller-fix"
             ]
           },
           {
             "group": "Common Faults",
             "pages": [
-              "common-faults",
+              "common-faults/common-troubleshooting-steps",
               "common-faults/blender-title-bars",
               "common-faults/booster-scsi-luks-crash",
-              "common-faults/common-troubleshooting-steps",
               "common-faults/gtk3-themes-dont-stick",
               "common-faults/kwin-ra24-freezing",
               "common-faults/lact-stuttering",
@@ -113,21 +105,19 @@
           {
             "group": "Advanced and Internals",
             "pages": [
-              "advanced-and-internals",
-              "advanced-and-internals/additions",
-              "advanced-and-internals/bootloader-and-initramfs",
+              "advanced-and-internals/what-pikaos-changes-from-debian",
               "advanced-and-internals/default-configuration",
-              "advanced-and-internals/what-pikaos-changes-from-debian"
+              "advanced-and-internals/bootloader-and-initramfs",
+              "advanced-and-internals/additions"
             ]
           },
           {
             "group": "Getting Involved",
             "pages": [
-              "getting-involved",
-              "getting-involved/documentation-guidelines",
-              "getting-involved/feedback",
               "getting-involved/overview",
-              "getting-involved/translate-weblate"
+              "getting-involved/documentation-guidelines",
+              "getting-involved/translate-weblate",
+              "getting-involved/feedback"
             ]
           }
         ]
