@@ -1,186 +1,213 @@
 ---
-title: "Common Troubleshooting Steps"
-description: "A collection of fixes for the most frequently reported PikaOS issues: failed updates, broken display managers, keyboard problems, and being locked out of..."
+title: "Common troubleshooting steps"
+sidebarTitle: "Troubleshooting"
+description: "Fixes for frequently reported PikaOS issues, including failed updates, broken display managers, keyboard problems, and being locked out of a graphical session."
 ---
 
 A collection of fixes for the most frequently reported PikaOS issues: failed updates, broken display managers, keyboard problems, and being locked out of a graphical session.
 
----
+## Use PikaOS Paste for logs
 
-# Using PikaOS Paste for Logs
+When asking for help in the Discord, avoid pasting lengthy logs, terminal output, or command results directly into chat. This clutters the channel and makes issues harder to read and track. Instead, use PikaOS Paste: [`paste.pika-os.com`](https://paste.pika-os.com/)
 
-When asking for help in the Discord, avoid pasting lengthy logs, terminal output, or command results directly into chat. This clutters the channel and makes issues harder to read and track.
+<Steps>
+<Step title="Copy your log output">
 
-**Instead, use _`PikaOS Paste`_**:
+Copy the full output you want to share, such as the result of `pikman upgrade`, a log file, or a config file.
 
-[`paste.pika-os.com`](https://paste.pika-os.com/)
+</Step>
+<Step title="Paste and configure">
 
-### How to Use `PikaOS Paste`
+Go to [`paste.pika-os.com`](https://paste.pika-os.com/) and paste the content into the box. Optionally select a language or syntax (log, bash, etc.), choose an expiry time, and add a password if you want it protected.
 
-1. **Copy your log output**  
-   Copy the full output you want to share (e.g., result of `pikman upgrade`, a log file, or config file).
+</Step>
+<Step title="Share the link">
 
-2. **Paste and configure**  
-   Go to [`paste.pika-os.com`](https://paste.pika-os.com/) and paste the content into the box:
-   - Optionally select a language/syntax (log, bash, etc.)
-   - Choose an expiry time
-   - Add a password if you want it protected
+Click **Create encrypted paste** and copy the generated link to post in your Discord channel, along with a short description of the problem.
 
-3. **Share the link**  
-   Click **Create encrypted paste** and copy the generated link to post in your Discord channel, along with a short description of the problem.
+</Step>
+</Steps>
 
-> 💡 **Tip:** This keeps channels readable and makes it easier for helpers to review full logs and diagnose issues faster.
+<Tip>This keeps channels readable and makes it easier for helpers to review full logs and diagnose issues faster.</Tip>
 
----
+## Access a terminal via TTY
 
-# Access Terminal via TTY
+Linux provides virtual terminals (TTYs) separate from your graphical login screen.
 
-**Linux provides virtual terminals (TTYs) separate from your graphical login screen.**
-
-### How to Access a TTY
-
-- Press **Ctrl+Alt+F1** (or F1–F6) to switch to a TTY
-- Most function keys F1–F6 are mapped to a TTY; your graphical session usually lives on F7 (or F1, depending on setup)
-- Log in with your normal username and password
+- Press <kbd>Ctrl+Alt+F1</kbd> (or F1–F6) to switch to a TTY.
+- Most function keys F1–F6 are mapped to a TTY; your graphical session usually lives on F7 (or F1, depending on your setup).
+- Log in with your normal username and password.
 
 You can now troubleshoot from the terminal.
 
----
+## Troubleshooting black screen boot
 
-# Troubleshooting Black Screen Boot
+Use this method when you can't get a graphical session and can't drop into a TTY.
 
-**Use this method when you can't get a graphical session and can't drop into a TTY.**
+### Option A: boot an older kernel
 
-### Option A: Boot Older Kernel
+<Steps>
+<Step title="Open the boot options">
 
-1. At the **rEFInd bootloader**, press **Tab**
-2. Select an older kernel from the list
-3. If the system boots normally, the issue is likely with your newest kernel
+At the rEFInd bootloader, press <kbd>Tab</kbd>.
 
-### Option B: Boot to Runlevel 3 Terminal
+</Step>
+<Step title="Select an older kernel">
+
+Choose an older kernel from the list. If the system boots normally, the issue is likely with your newest kernel.
+
+</Step>
+</Steps>
+
+### Option B: boot to a runlevel 3 terminal
 
 If booting an older kernel doesn't help:
 
-1. At the rEFInd bootloader, press **Tab** twice (reveals full boot command line)
-2. Move cursor to end of the line
-3. Add a space, then type 3
-4. Press **Enter**
+<Steps>
+<Step title="Reveal the boot command line">
 
-This boots you into a terminal (runlevel 3) for further troubleshooting.
+At the rEFInd bootloader, press <kbd>Tab</kbd> twice to reveal the full boot command line.
 
-### Option C: Chroot from Live ISO
+</Step>
+<Step title="Add the runlevel argument">
 
-If neither option works, you can still reach your installed system by chrooting from a live ISO:
+Move the cursor to the end of the line, add a space, then type `3`.
 
-[Chrooting from a Live ISO in PikaOS](/guides/chrooting-from-a-live-iso)
+</Step>
+<Step title="Boot">
 
----
+Press <kbd>Enter</kbd>. This boots you into a terminal (runlevel 3) for further troubleshooting.
 
-# Legacy NVIDIA Cards (10 Series and Earlier)
+</Step>
+</Steps>
 
-**If you have bluescreen or greeter issues with older NVIDIA cards:**
+### Option C: chroot from a live ISO
 
-### If You Get a Bluescreen
+If neither option works, you can still reach your installed system by chrooting from a live ISO: [Chrooting from a Live ISO in PikaOS](/guides/chrooting-from-a-live-iso)
 
-1. Press **Tab** in the rEFInd bootloader
-2. Launch into an older kernel
-3. Proceed to terminal commands below
+## Legacy NVIDIA cards (10 series and earlier)
 
-### If You're Stuck at the Greeter
+If you have bluescreen or greeter issues with older NVIDIA cards:
 
-1. Press **Ctrl+Alt+F3** to start a TTY terminal
-2. Log in and proceed with commands below:
+### If you get a bluescreen
+
+<Steps>
+<Step title="Open the boot options">
+
+Press <kbd>Tab</kbd> in the rEFInd bootloader.
+
+</Step>
+<Step title="Boot an older kernel">
+
+Launch into an older kernel, then proceed to the terminal commands below.
+
+</Step>
+</Steps>
+
+### If you're stuck at the greeter
+
+<Steps>
+<Step title="Switch to a TTY">
+
+Press <kbd>Ctrl+Alt+F3</kbd> to start a TTY terminal.
+
+</Step>
+<Step title="Install the NVIDIA driver">
+
+Log in and run:
 
 ```bash
 pikman i pika-nvidia-driver kernel-pika-kernel
 ```
 
+</Step>
+</Steps>
+
 After logging back in, you can remove the faulty or unsupported kernel using the PikaOS Kernel Manager if needed.
 
----
+## Greeter (login manager) issues
 
-# Greeter (Login Manager) Issues
+If your greeter fails to start or behaves incorrectly, reconfigure it from a TTY:
 
-**If your greeter fails to start or behaves incorrectly:**
-
-Reconfigure it from a TTY:
-
-```
+```bash
 sudo dpkg-reconfigure otter-greeter
 ```
 
-Replace `otter-greeter` with the package name of whichever greeter/display manager you have installed and want to use.
+Replace `otter-greeter` with the package name of whichever greeter or display manager you have installed and want to use.
 
----
+## Keyboard layout problems
 
-# Keyboard Layout Problems
+To reconfigure your keyboard layout system-wide:
 
-**To reconfigure your keyboard layout system-wide:**
-
-```
+```bash
 sudo dpkg-reconfigure kbd-data
 sudo dpkg --configure -a
 pikman upgrade
 ```
 
-> ⚠️ **Note:** If you can't type at all (not even at login manager or in TTY), use [Troubleshooting Black Screen Boot](#troubleshooting-black-screen-boot) to get into a terminal first, then run the commands above.
+<Note>If you can't type at all (not even at the login manager or in a TTY), use [Troubleshooting black screen boot](#troubleshooting-black-screen-boot) to get into a terminal first, then run the commands above.</Note>
 
----
+## Keyboard input failure at the login screen
 
-# Keyboard Input Failure at Login Screen
+If keyboard input isn't recognized specifically in `otter-greeter` but works elsewhere:
 
-**If your keyboard input isn't recognized specifically in `otter-greeter` (but works elsewhere):**
+<Steps>
+<Step title="Switch to a TTY">
 
-### Step 1: Switch to TTY
+Press <kbd>Ctrl+Alt+F1</kbd> to switch to a TTY.
 
-Press **Ctrl+Alt+F1** to switch to a TTY.
+</Step>
+<Step title="Edit the otter-greeter configuration">
 
-### Step 2: Edit `Otter-Greeter` Configuration
-
-```
+```bash
 sudo nano /etc/otter-shell/otter-greeter/otter-greeter-hyprland.lua
 ```
 
-### Step 3: Add or Edit Keyboard Layout Line
+</Step>
+<Step title="Add or edit the keyboard layout line">
 
-Add (or edit) this line in the otter-greeter Hyprland config:
+Add or edit this line in the otter-greeter Hyprland config:
 
-```
+```ini
 kb_layout = "gb",
 ```
 
-Replace gb with your required keyboard layout code (e.g., us, de, fr).
+Replace `gb` with your required keyboard layout code (e.g. `us`, `de`, `fr`).
 
-### Step 4: Save and Reboot
+</Step>
+<Step title="Save and reboot">
 
-- Press **Ctrl+O**, then **Enter** to save
-- Press **Ctrl+X** to exit nano
-- Reboot or restart the greeter service
+Press <kbd>Ctrl+O</kbd>, then <kbd>Enter</kbd> to save. Press <kbd>Ctrl+X</kbd> to exit nano. Then reboot or restart the greeter service.
 
----
+</Step>
+</Steps>
 
-# AMD GPU KWin Crashes (RX 7000/9000 Series)
+## AMD GPU KWin crashes (RX 7000/9000 series)
 
-On some newer AMD graphics cards (such as Radeon RX 9070), KWin (Wayland) can repeatedly crash or fail to initialize, often accompanied by `Unsupported screen format RA24` errors in logs.
+On some newer AMD graphics cards (such as the Radeon RX 9070), KWin can repeatedly crash or fail to initialize on Wayland, often accompanied by `Unsupported screen format RA24` errors in logs.
 
-A temporary workaround (forcing a software cursor) is available until an upstream fix lands:
+A temporary workaround (forcing a software cursor) is available until an upstream fix lands: [KWin Bug: Unsupported Screen Format RA24 (AMD GPUs)](/common-faults/kwin-ra24-freezing)
 
-[KWin Bug: Unsupported Screen Format RA24 (AMD GPUs)](/common-faults/kwin-ra24-freezing)
+## Bluescreen on boot
 
----
+If you get stuck at a bluescreen:
 
-# Bluescreen on Boot
+<Steps>
+<Step title="Open the boot options">
 
-**If you get stuck at a bluescreen:**
+Press <kbd>Tab</kbd> in the rEFInd bootloader.
 
-1. Press **Tab** in the rEFInd bootloader
-2. Select an older kernel or try safe mode
+</Step>
+<Step title="Boot an older kernel">
 
-If that fails, follow [Troubleshooting Black Screen Boot](#troubleshooting-black-screen-boot) to get terminal access for further troubleshooting.
+Select an older kernel or try safe mode.
 
----
+</Step>
+</Steps>
 
-# Reinstall rEFInd After a BIOS Update
+If that fails, follow [Troubleshooting black screen boot](#troubleshooting-black-screen-boot) to get terminal access for further troubleshooting.
+
+## Reinstall rEFInd after a BIOS update
 
 BIOS updates can sometimes clear the NVRAM entries, which removes rEFInd from the boot menu. To reinstall it, run:
 
@@ -188,40 +215,34 @@ BIOS updates can sometimes clear the NVRAM entries, which removes rEFInd from th
 sudo refind-install
 ```
 
-> ℹ️ **Note:** If you can't boot into your installed system, chroot from a live ISO first: [Chrooting from a Live ISO](/guides/chrooting-from-a-live-iso)
+<Note>If you can't boot into your installed system, chroot from a live ISO first: [Chrooting from a Live ISO](/guides/chrooting-from-a-live-iso)</Note>
 
----
-
-# Restore supergfxctl to Default
+## Restore supergfxctl to the default
 
 If `supergfxctl` was set to a mode your GPU does not support, the graphics stack may fail to start correctly. Restore it to the default hybrid mode:
 
-### Option 1: From a TTY
+### Option 1: from a TTY
 
 ```bash
 supergfxctl --mode Hybrid
 ```
 
-### Option 2: Edit the config directly
+### Option 2: edit the config directly
 
 ```bash
 sudo nano /etc/supergfxd.conf
 ```
 
-Set the mode to `Hybrid`, then save with **Ctrl+O** and exit with **Ctrl+X**.
+Set the mode to `Hybrid`, then save with <kbd>Ctrl+O</kbd> and exit with <kbd>Ctrl+X</kbd>.
 
----
+## Additional support
 
-## Additional Support
+You can always ask for further advice on the [PikaOS Discord](https://discord.gg/Ky4tUXkMZE).
 
-You can always ask for further advice on the [`PikaOS Discord`](https://discord.gg/Ky4tUXkMZE).
+## Related pages
 
----
-
-## Related Documentation
-
-System recovery and diagnostics:
-
-* [**Chroot from a Live ISO**](/guides/chrooting-from-a-live-iso) — Restore system when boot fails
-* [**Secure Boot Setup**](/guides/secure-boot) — Enable Secure Boot for enhanced security
-* [**PikaOS Paste**](/system-basics/pika-paste) — Share logs cleanly when asking for help
+| Page | What it covers |
+| --- | --- |
+| [Chroot from a Live ISO](/guides/chrooting-from-a-live-iso) | Restore the system when boot fails |
+| [Secure Boot Setup](/guides/secure-boot) | Enable Secure Boot for enhanced security |
+| [PikaOS Paste](/system-basics/pika-paste) | Share logs cleanly when asking for help |

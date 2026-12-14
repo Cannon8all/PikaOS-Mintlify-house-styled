@@ -1,39 +1,34 @@
 ---
 title: "NVIDIA DLSS Switcher"
-description: "PikaOS includes a helper wrapper script that simplifies NGX and DSR override settings for Proton's NVAPI. The code can be found here."
+sidebarTitle: "DLSS switcher"
+description: "PikaOS includes helper wrapper scripts that set NGX and DSR overrides for Proton's NVAPI. They update games to the latest DLSS 4 models and enable multi frame generation."
 ---
 
 PikaOS includes a helper wrapper script that simplifies NGX and DSR override settings for Proton's NVAPI. The code can be found [here](https://git.pika-os.com/gfx-packages/nvidia-dlss-switcher).
 
----
-
 ## Requirements
 
-You need to be running a version of proton running [this commit](https://github.com/jp7677/dxvk-nvapi/commit/c13ab338cd8d2e890fd69e695f5f830e345e2f37) of dxvk-nvapi or newer.
+You need to be running a version of Proton with [this commit](https://github.com/jp7677/dxvk-nvapi/commit/c13ab338cd8d2e890fd69e695f5f830e345e2f37) of dxvk-nvapi or newer.
 
 The easiest way to ensure this is to use Proton Bleeding Edge directly from the beta branch of Proton Experimental in Steam.
 
----
+## How it works
 
-## How It Works
-
-In Steam launch options to override and update DLSS to DLSS 4 transformer model, latest ray reconstruction and the latest frame gen models prefix your game with nv_dlss_full.
+To override and update DLSS to the DLSS 4 transformer model, the latest ray reconstruction, and the latest frame generation models, prefix your game with `nv_dlss_full` in Steam launch options:
 
 ```bash
 nv_dlss_full %command%
 ```
 
-If you are having trouble with the game not starting then it may not support the NGX updater, if that is the case prefix it with nv_dlss_override instead and manually copy the latest DLSS dlls from techpowerup into your game's bin directory.
+If the game won't start, it may not support the NGX updater. In that case, prefix it with `nv_dlss_override` instead and manually copy the latest DLSS DLLs from TechPowerUp into your game's bin directory:
 
 ```bash
 nv_dlss_override %command%
 ```
 
----
-
 ## Verification
 
-You can verify it's working by checking the NVIDIA overlay. Look for "override" and preset **K** in the bottom corner. You can turn this on using nv_hud_on and then off using nv_hud_off (this is a per game/prefix toggle).
+You can verify it's working by checking the NVIDIA overlay. Look for "override" and preset K in the bottom corner. You can turn this on using `nv_hud_on` and then off using `nv_hud_off` (this is a per game/prefix toggle).
 
 ```bash
 nv_dlss_full nv_hud_on %command%
@@ -41,15 +36,15 @@ nv_dlss_full nv_hud_on %command%
 
 It will then look something like this (check the bottom corner):
 
-### 3x and 4x Multi Frame Generation:
+### 3x and 4x multi frame generation
 
-In Steam launch options to override and update DLSS to DLSS 4 transformer model, latest ray reconstruction and the latest frame gen models alongside 4x MFG prefix your game with nv_dlss_full_4x.
+To override and update DLSS to the DLSS 4 transformer model, the latest ray reconstruction, and the latest frame generation models alongside 4x MFG, prefix your game with `nv_dlss_full_4x`:
 
 ```bash
 nv_dlss_full_4x %command%
 ```
 
-If you are having trouble with the game not starting then it may not support the NGX updater, if that is the case prefix it with nv_dlss_override_4x instead and manually copy the latest DLSS dlls from techpowerup into your game's bin directory.
+If the game won't start, it may not support the NGX updater. In that case, prefix it with `nv_dlss_override_4x` instead and manually copy the latest DLSS DLLs from TechPowerUp into your game's bin directory:
 
 ```bash
 nv_dlss_override_4x %command%
@@ -57,8 +52,8 @@ nv_dlss_override_4x %command%
 
 You can use the same commands but 3x for 3x MFG.
 
----
+## Related pages
 
-## Related Guides
-
-* [**Gaming on PikaOS**](/gaming/gaming-on-pikaos) — Gaming performance optimization overview
+| Page | What it covers |
+| --- | --- |
+| [Gaming on PikaOS](/gaming/gaming-on-pikaos) | Gaming performance optimization overview |

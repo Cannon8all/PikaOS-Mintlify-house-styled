@@ -1,43 +1,40 @@
 ---
-title: "KWin Bug: Unsupported Screen Format RA24 (AMD GPUs)"
-description: "A critical regression in KWin (Wayland) can cause Plasma to repeatedly crash or fail to initialize on systems using newer AMD graphics cards, such as the..."
+title: "KWin crash on unsupported screen format RA24 (AMD GPUs)"
+sidebarTitle: "KWin RA24 crash"
+description: "A regression in KWin can cause Plasma to repeatedly crash or fail to initialize on systems with newer AMD graphics cards such as the Radeon RX 9070. Forcing a software cursor works around it."
 ---
 
 ## Problem
 
-A critical regression in **KWin (Wayland)** can cause Plasma to repeatedly crash or fail to initialize on systems using newer AMD graphics cards, such as the **Radeon RX 9070**.
-
-### Error Messages
+A critical regression in KWin (Wayland) can cause Plasma to repeatedly crash or fail to initialize on systems using newer AMD graphics cards, such as the Radeon RX 9070.
 
 You may see these errors in system logs:
 
-- amdgpu: [drm] *ERROR* Unsupported screen format RA24 little-endian
-- kwin_wayland: Atomic modeset commit failed! Invalid argument
-- kwin_wayland: Applying output configuration failed!
+```text
+amdgpu: [drm] *ERROR* Unsupported screen format RA24 little-endian
+kwin_wayland: Atomic modeset commit failed! Invalid argument
+kwin_wayland: Applying output configuration failed!
+```
 
----
+## Root cause
 
-## Root Cause
+This is a kernel/DRM rendering issue where hardware cursor initialization fails with certain AMD GPU firmware configurations. The problem affects atomic modeset commits when using hardware-accelerated cursors.
 
-This is a **kernel/DRM rendering issue** where the hardware cursor initialization fails with certain AMD GPU firmware configurations. The problem affects atomic modeset commits when using hardware-accelerated cursors.
+<Note>This is an upstream regression affecting newer AMD GPUs. A permanent fix requires kernel and Mesa updates.</Note>
 
-> ⚠️ **Note:** This is an upstream regression affecting newer AMD GPUs. A permanent fix requires kernel and Mesa updates.
-
----
-
-## Temporary Workaround: Enable Software Cursor
+## Workaround: enable the software cursor
 
 Until a permanent upstream patch is applied, you can force KWin to use a software-based mouse cursor instead of hardware-driven DRM rendering. This bypasses the faulty screen format initialization.
 
-### Step-by-Step Fix
-
-**1. Open Environment Configuration File**
+<Steps>
+<Step title="Open the environment configuration file">
 
 ```bash
 sudo nano /etc/environment
 ```
 
-**2. Add Cursor Override Setting**
+</Step>
+<Step title="Add the cursor override setting">
 
 Add this line to the bottom of the file:
 
@@ -45,19 +42,23 @@ Add this line to the bottom of the file:
 KWIN_FORCE_SW_CURSOR=1
 ```
 
-**3. Save and Exit**
+</Step>
+<Step title="Save and exit">
 
-- Press `Ctrl+O`, then Enter to save
-- Press `Ctrl+X` to exit nano
+Press <kbd>Ctrl+O</kbd>, then <kbd>Enter</kbd> to save. Press <kbd>Ctrl+X</kbd> to exit nano.
 
-**4. Reboot Your System**
+</Step>
+<Step title="Reboot">
 
 ```bash
 sudo reboot
 ```
 
----
+</Step>
+</Steps>
 
-## Related Guides
+## Related pages
 
-* [**Troubleshooting Hub**](/index#troubleshooting) — All common troubleshooting guides
+| Page | What it covers |
+| --- | --- |
+| [Troubleshooting hub](/index#troubleshooting) | All common troubleshooting guides |

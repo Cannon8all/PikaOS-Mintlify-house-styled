@@ -1,34 +1,29 @@
 ---
-title: "falcond - Advanced Linux Gaming Performance Daemon"
-description: "falcond is a powerful system daemon designed to automatically optimize your Linux gaming experience. It intelligently manages system resources and perform..."
+title: "falcond performance daemon"
+sidebarTitle: "falcond"
+description: "falcond is a system daemon that optimizes Linux gaming performance automatically. It manages system resources and performance settings on a per-game basis, so you don't have to configure each game by hand."
 ---
 
-falcond is a powerful system daemon designed to automatically optimize your Linux gaming experience. It intelligently manages system resources and performance settings on a per-game basis, eliminating the need for manual configuration for each game.
-
----
+falcond is a system daemon that optimizes Linux gaming performance automatically. It manages system resources and performance settings on a per-game basis, eliminating the need for manual configuration for each game.
 
 ## Features
 
-- **Automatic Game Detection:** Detects running games and applies optimized settings
-- **Per-Game Profiles:** Customizable profiles for different games
-- **Performance Mode:** Enables system-wide optimizations when gaming
-- **3D VCache Management:** Smart management of AMD 3D VCache settings
-- **SCX Scheduler Integration:** Dynamically picks the best scheduler for each game
-- **Proton Compatibility:** Full support for Steam Proton games with global profile coverage
-- **Low Overhead:** Minimal system resource usage
-- **Device Modes:** Profiles for desktops, handhelds, HTPCs, and more
-
----
+- Automatic game detection: detects running games and applies optimized settings
+- Per-game profiles: customizable profiles for different games
+- Performance mode: enables system-wide optimizations when gaming
+- 3D V-Cache management: smart management of AMD 3D V-Cache settings
+- SCX scheduler integration: picks the best scheduler for each game
+- Proton compatibility: full support for Steam Proton games with global profile coverage
+- Low overhead: minimal system resource usage
+- Device modes: profiles for desktops, handhelds, HTPCs, and more
 
 ## Installation
 
-falcond is available on PikaOS via the falcond package or through the pika-gameutils-meta metapackage. It's also packaged by Nobora and CachyOS. For other distributions, check your package manager or build from source.
+falcond is available on PikaOS via the `falcond` package or through the `pika-gameutils-meta` metapackage. It's also packaged by Nobora and CachyOS. For other distributions, check your package manager or build from source.
 
 ```bash
 pikman install falcond
 ```
-
----
 
 ## Configuration
 
@@ -42,29 +37,27 @@ vcache_mode = none
 profile_mode = none
 ```
 
-This is global configuration. All options other than profile_mode override individual game profiles.
+This is global configuration. All options other than `profile_mode` override individual game profiles.
 
 There is also a list of proton/wine system processes in `/usr/share/falcond/system.conf`. This list can be updated if, for example, a crash handler intercepts your profile and needs to be ignored.
 
-### Configuration Options
+### Configuration options
 
-| Option                    | Description                                                  | Default   |
-|:------------------------- | ------------------------------------------------------------ |:---------:|
-| enable_performance_mode | Enable/disable performance mode                              | `true`    |
-| scx_sched               | SCX scheduler (none, bpfland, lavd, rusty, flash)            | `none`    |
-| scx_sched_props         | SCX scheduler mode (default, gaming, power, latency, server) | `default` |
-| vcache_mode             | VCache management mode (none, cache, freq)                   | `none`    |
-| profile_mode            | Device type (none=desktop, handheld, htpc)                   | `none`    |
+| Option | Description | Default |
+| --- | --- | --- |
+| `enable_performance_mode` | Enable/disable performance mode | `true` |
+| `scx_sched` | SCX scheduler (none, bpfland, lavd, rusty, flash) | `none` |
+| `scx_sched_props` | SCX scheduler mode (default, gaming, power, latency, server) | `default` |
+| `vcache_mode` | V-Cache management mode (none, cache, freq) | `none` |
+| `profile_mode` | Device type (none, desktop, handheld, htpc) | `none` |
 
----
-
-## Profile Modes
+## Profile modes
 
 falcond supports different profile modes for different device types:
 
-- **Default (none):** Uses profiles from `/usr/share/falcond/profiles`
-- **Handheld:** Uses profiles from `/usr/share/falcond/profiles/handheld`
-- **HTPC:** Uses profiles from `/usr/share/falcond/profiles/htpc`
+- Default (none): uses profiles from `/usr/share/falcond/profiles`
+- Handheld: uses profiles from `/usr/share/falcond/profiles/handheld`
+- HTPC: uses profiles from `/usr/share/falcond/profiles/htpc`
 
 To set a profile mode, add this to your config file:
 
@@ -72,15 +65,13 @@ To set a profile mode, add this to your config file:
 profile_mode = "handheld" # or "htpc" or "none"
 ```
 
----
-
-## Game Profiles
+## Game profiles
 
 Game profiles are stored in `/usr/share/falcond/profiles/` and define specific optimizations for individual games. You can contribute new profiles via PR:
 
 [Falcond Profiles Repository](https://github.com/PikaOS-Linux/falcond-profiles)
 
-### Example Profile
+### Example profile
 
 ```ini
 name = "game.exe"
@@ -92,42 +83,48 @@ start_script = "/home/ferreo/start.sh"
 stop_script = "notify-send 'game stopped'"
 ```
 
-### Available Options
+### Available options
 
-| Option             | Description                                                                                                                         |
-|:------------------ | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `name`             | The executable name (e.g., cs2, PathOfExileSteam.exe)                                                                           |
-| performance_mode | Enable/disable performance mode (default: `true`)                                                                                   |
-| scx_sched        | SCX scheduler (none, bpfland, lavd, rusty, flash, central, cosmos, layered, nest, qmap, rlfifo, rustland, userland, p2dq, tickless) |
-| scx_sched_props  | SCX scheduler mode (none, gaming, power, latency, server)                                                                           |
-| vcache_mode      | VCache management mode (none, cache, freq)                                                                                          |
-| `start_script`     | Script to run when the game starts                                                                                                  |
-| `stop_script`      | Script to run when the game stops                                                                                                   |
-| idle_inhibit     | Prevent screensaver/idle while game is running (default: `false`)                                                                   |
+| Option | Description |
+| --- | --- |
+| `name` | The executable name (e.g., cs2, PathOfExileSteam.exe) |
+| `performance_mode` | Enable/disable performance mode (default: `true`) |
+| `scx_sched` | SCX scheduler (none, bpfland, lavd, rusty, flash, central, cosmos, layered, nest, qmap, rlfifo, rustland, userland, p2dq, tickless) |
+| `scx_sched_props` | SCX scheduler mode (none, gaming, power, latency, server) |
+| `vcache_mode` | V-Cache management mode (none, cache, freq) |
+| `start_script` | Script to run when the game starts |
+| `stop_script` | Script to run when the game stops |
+| `idle_inhibit` | Prevent screensaver/idle while game is running (default: `false`) |
 
-### User Profiles
+### User profiles
 
 falcond supports user-specific profiles that override system profiles. User profiles are stored in `/usr/share/falcond/profiles/user/` and take precedence over system profiles with the same name. This allows you to customize game settings without modifying system files.
 
-**To create a user profile:**
+To create a user profile:
 
-1. Create the directory if it doesn't exist:
+<Steps>
+  <Step title="Create the directory">
+    If it doesn't exist:
 
-   ```bash
-   sudo mkdir -p /usr/share/falcond/profiles/user/
-   ```
-2. Create a profile file with the game's name:
+    ```bash
+    sudo mkdir -p /usr/share/falcond/profiles/user/
+    ```
+  </Step>
+  <Step title="Create a profile file">
+    Name it after the game:
 
-   ```bash
-   sudo nano /usr/share/falcond/profiles/user/game.conf
-   ```
-3. Add your custom settings
+    ```bash
+    sudo nano /usr/share/falcond/profiles/user/game.conf
+    ```
+  </Step>
+  <Step title="Add your custom settings">
+    Use the same format as the system profiles.
+  </Step>
+</Steps>
 
 User profiles follow the same format as system profiles but will override any system profile with the same name. If a user profile doesn't exist for a game, the system profile will be used.
 
----
-
-## Service Management
+## Service management
 
 To restart the daemon:
 
@@ -141,8 +138,6 @@ To check the status:
 sudo systemctl status falcond
 ```
 
----
-
 ## Monitoring
 
 Check the detailed status of falcond by reading the status file (also available at `/tmp/falcond-status` for apps like MangoHud):
@@ -151,7 +146,7 @@ Check the detailed status of falcond by reading the status file (also available 
 cat /var/lib/falcond/status
 ```
 
-**Example output:**
+Example output:
 
 ```text
 FEATURES:
@@ -190,23 +185,19 @@ CURRENT_STATUS:
   Screensaver Inhibit: Active
 ```
 
----
-
-## Source Code
+## Source code
 
 The source code for falcond can be found at:
 
 [Falcond Source Repository](https://git.pika-os.com/general-packages/falcond)
 
----
+## Important notes
 
-## Important Notes
-
-> ⚠️ **Compatibility Warning:** Do not use falcond alongside Feral GameMode. They may conflict with each other. falcond provides similar functionality with additional features and optimizations.
+<Warning>Do not use falcond alongside Feral GameMode. They may conflict with each other. falcond provides similar functionality with additional features and optimizations.</Warning>
 
 ### Why falcond?
 
-Traditional gaming on Linux often requires manual optimization for each game—tweaking CPU governors, scheduling priorities, and cache settings. falcond automates this entire process by:
+Traditional gaming on Linux often requires manual optimization for each game, such as tweaking CPU governors, scheduling priorities, and cache settings. falcond automates this process by:
 
 1. Automatically detecting when games are running
 2. Applying optimized settings based on pre-configured profiles
@@ -214,11 +205,11 @@ Traditional gaming on Linux often requires manual optimization for each game—t
 4. Providing a centralized way to manage gaming performance
 5. Enabling easy switching of options for different device types
 
-This means you can focus on gaming while falcond handles all the technical optimizations in the background!
+You can focus on gaming while falcond handles the technical optimizations in the background.
 
----
+## Related pages
 
-## Related Guides
-
-* [**Gaming on PikaOS**](/gaming/gaming-on-pikaos) — Gaming performance optimization overview
-* [**Falcon Gamemode**](/gaming/falcon-gamemode) — Alternative gaming performance profile
+| Page | What it covers |
+| --- | --- |
+| [Gaming on PikaOS](/gaming/gaming-on-pikaos) | Gaming performance optimization overview |
+| [Falcon](/gaming/falcon-gamemode) | Lightweight CPU affinity and power profile utility |

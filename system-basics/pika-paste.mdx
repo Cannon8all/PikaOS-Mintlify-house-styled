@@ -1,13 +1,12 @@
 ---
-title: "PikaOS - pika-paste CLI Tool"
-description: "> ℹ️ Overview: pika-paste is a command-line pastebin utility that pipes text or images directly to paste.pika-os.com. It provides a quick way to share log..."
+title: "pika-paste CLI"
+sidebarTitle: "pika-paste"
+description: "pika-paste is a command-line pastebin utility that pipes text or images to paste.pika-os.com. It is useful for sharing logs, config files, command output, and screenshots when asking for help."
 ---
 
-> ℹ️ **Overview:** `pika-paste` is a command-line pastebin utility that pipes text or images directly to [paste.pika-os.com](https://paste.pika-os.com). It provides a quick way to share logs, config files, command output, or screenshots—especially useful when asking for help in the PikaOS Discord or filing bug reports.
+`pika-paste` is a command-line pastebin utility that pipes text or images directly to [paste.pika-os.com](https://paste.pika-os.com). It provides a quick way to share logs, config files, command output, or screenshots, which is especially useful when asking for help in the PikaOS Discord or filing bug reports.
 
-**Key Feature:** By default, text pastes are prefixed with pikafetch output (basic hardware/system info), giving context for support requests without needing to paste system details separately.
-
----
+By default, text pastes are prefixed with `pikafetch` output (basic hardware and system information), giving context for support requests without pasting system details separately.
 
 ## Usage
 
@@ -17,34 +16,30 @@ The command follows this structure:
 pika-paste [options]
 ```
 
-> ℹ️ **Info:** `pika-paste` reads from standard input, so it's designed to be used at the end of a pipe: `<command> | pika-paste`
+<Note>`pika-paste` reads from standard input, so it is designed to be used at the end of a pipe: `<command> | pika-paste`</Note>
 
-**Success Output:** Prints the resulting paste URL as a clickable link in your terminal (e.g., `https://paste.pika-os.com/...`) that you can copy and share.
+On success, it prints the resulting paste URL as a clickable link in your terminal (for example, `https://paste.pika-os.com/...`) that you can copy and share.
 
-## Expiry Settings
+## Expiry settings
 
-- **Default:** 7 days (604,800 seconds)
-- **Override:** Use `--ttl-seconds` to customize expiry time (1 to 31,536,000 seconds / up to 1 year)
-
----
+- Default: 7 days (604,800 seconds)
+- Override: use `--ttl-seconds` to customize the expiry time (1 to 31,536,000 seconds, up to 1 year)
 
 ## Options
 
-| Option | Description | Default/Range |
-| :--- | :---: | :--- |
-| `--no-hwinfo` | Do not prepend pikafetch output | Disabled by default |
-| `--language NAME` | Syntax highlighting language | log (default) |
-| `--password PASSWORD` | Protect paste with a password | None (public by default) |
+| Option | Description | Default/range |
+| --- | --- | --- |
+| `--no-hwinfo` | Do not prepend `pikafetch` output | Disabled by default |
+| `--language NAME` | Syntax highlighting language | `log` (default) |
+| `--password PASSWORD` | Protect the paste with a password | None (public by default) |
 | `--ttl-seconds SECONDS` | Expiry time in seconds | 604,800 (7 days) |
-| `--kind text\|image` | Override detected paste type | Auto-detect |
-| `--mime TYPE` | Override detected MIME type | Auto-detect |
-| `-h, --help` | Show help message | — |
-
----
+| `--kind text\|image` | Override the detected paste type | Auto-detect |
+| `--mime TYPE` | Override the detected MIME type | Auto-detect |
+| `-h, --help` | Show the help message | — |
 
 ## Examples
 
-### Paste Command Output (with hardware info)
+### Paste command output with hardware info
 
 Recommended for support requests:
 
@@ -52,9 +47,12 @@ Recommended for support requests:
 journalctl -b -1 -p err --no-pager | pika-paste
 ```
 
-> 💡 **Tip:** This includes system context automatically, making it easier for others to help diagnose issues.
+<Tip>
+  This includes system context automatically, making it easier for others to
+  help diagnose issues.
+</Tip>
 
-### Paste a Config File (without hardware info)
+### Paste a config file without hardware info
 
 Use `--no-hwinfo` and specify the language:
 
@@ -62,7 +60,7 @@ Use `--no-hwinfo` and specify the language:
 cat ~/.config/hypr/hyprland.conf | pika-paste --no-hwinfo --language ini
 ```
 
-### Paste a Screenshot
+### Paste a screenshot
 
 Pipe an image file directly:
 
@@ -70,15 +68,15 @@ Pipe an image file directly:
 pika-paste < screenshot.png
 ```
 
-**Example with specific file:**
+For a file with spaces in its name:
 
 ```bash
 pika-paste < ~/Pictures/Screenshots/"Screenshot from 2026-08-07 14-24-10.png"
 ```
 
-> ⚠️ **Note:** Supported image formats: PNG, JPEG, GIF, WebP
+<Note>Supported image formats: PNG, JPEG, GIF, WebP.</Note>
 
-### Password-Protected Paste with Custom Expiry
+### Password-protected paste with custom expiry
 
 For sensitive data:
 
@@ -87,13 +85,14 @@ cat secrets.log | pika-paste --password "hunter2" --ttl-seconds 3600
 ```
 
 This creates a paste that:
-- Requires password hunter2 to view
+
+- Requires the password `hunter2` to view
 - Expires after 1 hour (3,600 seconds)
-- Contains contents from `secrets.log`
+- Contains the contents of `secrets.log`
 
----
+## Related pages
 
-## Related Guides
-
-* [**Troubleshooting Common Faults**](/common-faults/common-troubleshooting-steps) — Diagnose and fix common issues
-* [**PikaOS Device Manager**](/system-basics/pikaos-device-manager) — GPU driver management tool
+| Page | What it covers |
+| --- | --- |
+| [Troubleshooting common faults](/common-faults/common-troubleshooting-steps) | Diagnose and fix common issues |
+| [PikaOS Device Manager](/system-basics/pikaos-device-manager) | GPU driver management tool |

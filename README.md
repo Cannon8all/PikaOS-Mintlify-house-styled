@@ -1,6 +1,8 @@
 # PikaOS Mintlify Documentation
 
-Mintlify-formatted documentation for PikaOS, converted from the PikaOS Wiki.js edition.
+Mintlify-formatted documentation for PikaOS, converted from the PikaOS Wiki.js edition
+and restyled to the Otter Shell house style (concise second-person prose, sentence-case
+headings, Mintlify callouts/Steps/Cards, plain left-aligned tables, no emoji).
 
 ## Structure
 

@@ -1,47 +1,54 @@
 ---
-title: "AMD FSR4 Switcher - Upscaling for AMD GPUs"
-description: "> ⚠️ Note: FSR 4 support depends on your Proton version and game compatibility. Not all games support FSR 4, and the feature requires a compatible AMD GPU..."
+title: "AMD FSR4 Switcher"
+sidebarTitle: "FSR4 switcher"
+description: "The AMD FSR4 Switcher enables FSR 4 upscaling in supported games with a single Steam launch command. FSR 4 support depends on your Proton build, the game itself, and a compatible AMD GPU."
 ---
 
-> ⚠️ **Note:** FSR 4 support depends on your Proton version and game compatibility. Not all games support FSR 4, and the feature requires a compatible AMD GPU. Check [ProtonDB](https://www.protondb.com) for individual game compatibility.
+<Note>FSR 4 support depends on your Proton version and game compatibility. Not all games support FSR 4, and the feature requires a compatible AMD GPU. Check [ProtonDB](https://www.protondb.com) for individual game compatibility.</Note>
 
----
+## Setup
 
----
+<Steps>
+  <Step title="Close Steam">
+    Close Steam completely.
+  </Step>
+  <Step title="Install a supported Proton build">
+    Open ProtonPlus and install one of: latest Proton-EM, Proton CachyOS, or Proton GE.
+  </Step>
+  <Step title="Set the game's Proton version">
+    Set your game to use the Proton version you installed.
+  </Step>
+  <Step title="Add the launch command">
+    Add the following to your game's Steam launch options:
 
-## Setup Steps
+    ```bash
+    fsr4_on %command%
+    ```
+  </Step>
+  <Step title="Launch your game">
+    Start the game as usual.
+  </Step>
+</Steps>
 
-1. Close Steam completely
-2. Open ProtonPlus and install either:
-
-- Latest Proton-EM
-- Proton CachyOS
-- Proton GE
-
-3. Set your game to use the Proton version you installed
-4. Add the following to your game's Steam launch options:
-
-```bash
-fsr4_on %command%
-```
-
-5. Launch your game
-
-> 💡 **Note:** Some supported games will display the FSR version (e.g., in Monster Hunter Wilds), while others won't show this information.
-
----
+<Note>Some supported games will display the FSR version (e.g., in Monster Hunter Wilds), while others won't show this information.</Note>
 
 ## Compatibility
 
-> 💡 **Important:** FSR 4 overrides require the game to already support FSR 3.1.
+<Warning>FSR 4 overrides require the game to already support FSR 3.1.</Warning>
 
-If your game doesn't natively support FSR 3.1, you can use [OptiScaler](https://github.com/optiscaler/OptiScaler):
+If your game doesn't natively support FSR 3.1, you can use OptiScaler:
 
-1. Install OptiScaler into your game directory from: [OptiScaler](https://github.com/optiscaler/OptiScaler)
-2. Use the same fsr4_on launch command as described above
+<Steps>
+  <Step title="Install OptiScaler">
+    Install it into your game directory from [OptiScaler](https://github.com/optiscaler/OptiScaler).
+  </Step>
+  <Step title="Use the launch command">
+    Use the same `fsr4_on` launch command described above.
+  </Step>
+</Steps>
 
----
+## Related pages
 
-## Related Guides
-
-* [**Gaming on PikaOS**](/gaming/gaming-on-pikaos) — Gaming performance optimization overview
+| Page | What it covers |
+| --- | --- |
+| [Gaming on PikaOS](/gaming/gaming-on-pikaos) | Gaming performance optimization overview |

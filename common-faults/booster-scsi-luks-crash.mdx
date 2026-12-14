@@ -1,45 +1,45 @@
 ---
-title: "Booster and SCSI LUKS Crash"
-description: "Booster initramfs crashes when attempting to unlock a LUKS encrypted drive during boot."
+title: "Booster crash with SCSI LUKS drives"
+sidebarTitle: "Booster LUKS crash"
+description: "The Booster initramfs crashes when it attempts to unlock a LUKS-encrypted drive during boot. Removing the offending USB drive resolves the issue."
 ---
 
 ## Problem
 
-**Booster initramfs crashes** when attempting to unlock a LUKS encrypted drive during boot.
+The Booster initramfs crashes when attempting to unlock a LUKS encrypted drive during boot.
 
----
+## Root cause
 
-## Root Cause
+Some low-quality USB drives report themselves as SCSI drives instead of USB flash drives in their firmware. This causes Booster to crash during the encryption unlocking process.
 
-Some **Sketchy USB drives** report themselves as SCSI drives instead of USB flash drives in their firmware. This causes Booster to crash during the encryption unlocking process.
-
-> ⚠️ **Warning:** This is typically caused by low-quality or counterfeit USB drives that misreport their hardware type.
-
----
+<Warning>This is typically caused by low-quality or counterfeit USB drives that misreport their hardware type.</Warning>
 
 ## Solution
 
-### Step 1: Remove Problematic USB Drive
+<Steps>
+<Step title="Remove the problematic USB drive">
 
-Before booting, ensure you do **NOT** have any USB drives plugged in that may be incorrectly reporting as SCSI drives.
+Before booting, make sure you do not have any USB drives plugged in that may be incorrectly reporting as SCSI drives.
 
-### Step 2: Boot Normally
+</Step>
+<Step title="Boot normally">
 
-With the problematic drive removed, your system should boot normally and unlock the LUKS partition without issues.
+With the problematic drive removed, the system should boot normally and unlock the LUKS partition without issues.
 
-### Step 3: Identify Problematic Drive (Optional)
+</Step>
+<Step title="Identify the problematic drive (optional)">
 
-If you need to identify which USB drive is causing the issue:
-
-1. Boot with each USB drive individually
-2. Check dmesg output for SCSI device detection:
+If you need to identify which USB drive is causing the issue, boot with each USB drive individually and check the dmesg output for SCSI device detection:
 
 ```bash
 dmesg | grep -i scsi
 ```
 
----
+</Step>
+</Steps>
 
-## Related Guides
+## Related pages
 
-* [**Troubleshooting Hub**](/index#troubleshooting) — All common troubleshooting guides
+| Page | What it covers |
+| --- | --- |
+| [Troubleshooting hub](/index#troubleshooting) | All common troubleshooting guides |

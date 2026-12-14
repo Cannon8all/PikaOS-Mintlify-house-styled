@@ -1,40 +1,38 @@
 ---
-title: "GTK3 Themes Don't Stick in GNOME"
-description: "The GTK3 Theme you set keeps randomly changing or resetting."
+title: "GTK3 themes don't stick in GNOME"
+sidebarTitle: "GTK3 themes"
+description: "The GTK3 theme you set keeps randomly changing or resetting. Disabling the Legacy (GTK3) Theme Scheme Auto Switcher extension fixes it."
 ---
 
 ## Problem
 
-The **GTK3 Theme** you set keeps randomly changing or resetting.
+The GTK3 theme you set keeps randomly changing or resetting.
 
----
+## Root cause
 
-## Root Cause
+This is caused by the "Legacy (GTK3) Theme Scheme Auto Switcher" extension, which automatically syncs your GTK3 theme with libadwaita's dark/light mode.
 
-This is caused by the "Legacy (GTK3) Theme Scheme Auto Switcher" extension, which automatically syncs your GTK3 theme with Libadwaita's Dark/Light mode.
-
-> ⚠️ **Warning:** This automatic switching isn't compatible with out-of-spec themes like **Whitesur** or custom GTK3 themes that don't follow the standard naming conventions.
-
----
+<Warning>This automatic switching isn't compatible with out-of-spec themes like Whitesur or custom GTK3 themes that don't follow the standard naming conventions.</Warning>
 
 ## Solution
 
-### Step 1: Open Extension Manager
+<Steps>
+<Step title="Open Extension Manager">
 
-Install and open the **Extension Manager** application from your app launcher (if not already installed).
+Install and open the Extension Manager application from your app launcher, if it isn't already installed.
 
-### Step 2: Disable Problematic Extension
+</Step>
+<Step title="Disable the problematic extension">
 
-Find and disable the following extension:
+Find and disable the "Legacy (GTK3) Theme Scheme Auto Switcher" extension. Once disabled, your GTK3 theme will remain consistent and won't reset automatically.
 
-- **"Legacy (GTK3) Theme Scheme Auto Switcher"**
+</Step>
+</Steps>
 
-Once disabled, your GTK3 theme will remain consistent and won't reset automatically.
+<Tip>You can re-enable this extension later if you need automatic dark/light mode switching for compatible themes.</Tip>
 
-> 💡 **Tip:** You can re-enable this extension later if you need automatic dark/light mode switching for compatible themes.
+## Related pages
 
----
-
-## Related Guides
-
-* [**Troubleshooting Hub**](/index#troubleshooting) — All common troubleshooting guides
+| Page | What it covers |
+| --- | --- |
+| [Troubleshooting hub](/index#troubleshooting) | All common troubleshooting guides |

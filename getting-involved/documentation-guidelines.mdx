@@ -1,136 +1,109 @@
 ---
-title: "Documentation Guidelines"
-description: "Welcome to the PikaOS Wiki documentation standards! This guide explains how to write clear, consistent, and professional wiki pages that help users unders..."
+title: "Documentation guidelines"
+sidebarTitle: "Guidelines"
+description: "These are the standards for writing PikaOS wiki pages: heading style, callouts, tables, code examples, and link formatting. Follow them to keep the documentation clear and consistent."
 ---
 
-Welcome to the PikaOS Wiki documentation standards! This guide explains how to write clear, consistent, and professional wiki pages that help users understand PikaOS.
+These are the documentation standards for the PikaOS Wiki. This guide explains how to write clear, consistent, and professional wiki pages that help users understand PikaOS.
 
----
+## Writing standards
 
-## Writing Standards
+### Heading style
 
-### Heading Style
-
-All headings (H1, H2, H3) should be **clean without emojis**. Use descriptive, clear titles:
+All headings should be clean and sentence case, with no emoji. Use descriptive, clear titles:
 
 ```markdown
-# Gaming on PikaOS
+## Gaming on PikaOS
 
-## Quick Start
+### Quick start
 
-Install all essential gaming tools:
+Install all essential gaming tools.
 
-## Which Proton Version Should I Use?
+### Which Proton version should I use?
 
-**Proton** is the compatibility layer that lets Windows games run on Linux.
+Proton is the compatibility layer that lets Windows games run on Linux.
 ```
 
-### Emoji Usage
+The first heading in a page body is a `## ` heading. Pages do not carry an H1 in the body; the title comes from the frontmatter.
 
-Emojis are **only used inside callout boxes and informational sections**, never in headings:
+### Callouts
 
-| Emoji | Purpose | Location |
-| :--- | :--- | :---: |
-| `💡` | Tips, recommendations | Callout boxes only (`> 💡 **Tip:**`) |
-| `⚠️` | Warnings, important notes | Callout boxes only (`> ⚠️ **Warning:**`) |
-| `ℹ️` | Informational notes | Callout boxes only (`> ℹ️ **Info:**`) |
-| `🔧` | Tool references | Body text or callout boxes |
-| `📚` | Reference links | Body text or callout boxes |
-| `🔄` | Review/update actions | Best practices lists, body text |
-| `📝` | Documentation/writing tasks | Best practices lists, body text |
-
-**Status indicators in tables are acceptable:**
-- `✅`, `❌`, `☐` — checklists and table status columns
-- `🔴`, `🟡`, `🟢` — priority/status indicators in tables
-
----
-
-## Structural Guidelines
-
-### Horizontal Rules (`---`)
-
-Use horizontal rules to separate major sections and improve readability:
+Use the built-in callout components instead of emoji blockquotes. Keep the prose inside them concise, with no bold labels and no emoji:
 
 ```markdown
-## Section Title
+<Tip>
+This is helpful advice for users.
+</Tip>
 
-Content here.
+<Warning>
+Important cautionary note here.
+</Warning>
 
----
-
-## Next Section
+<Note>
+Additional context or reference information.
+</Note>
 ```
 
-**Best practice:** Place a `---` after the introduction paragraph before the first H2 heading, and between major subsections.
+Use `Tip` for recommendations, `Warning` for cautions, and `Note` for informational context.
 
-### Callout Boxes
+## Structural guidelines
 
-Highlight important information using blockquotes:
+### Section breaks
 
-**Tips:**
-```markdown
-> 💡 **Tip:** This is helpful advice for users.
-```
+Do not use horizontal rules (`---`) in the body. Separate sections with headings instead. The title, sidebar label, and description live in the page frontmatter, which carries exactly these three keys: `title`, `sidebarTitle`, and `description`.
 
-**Warnings:**
-```markdown
-> ⚠️ **Warning:** Important cautionary note here.
-```
+### Procedures
 
-**Informational:**
-```markdown
-> ℹ️ **Info:** Additional context or reference information.
-```
+Turn numbered multi-step sequences (installer flows, CLI walkthroughs) into `<Steps>` with one `<Step title="...">` per step. Fold expected results into the step prose when they add information.
 
----
+## Data presentation
 
-## Data Presentation
+### Tables for dense information
 
-### Tables for Dense Information
-
-Convert lists of settings, comparisons, or metrics into tables:
+Convert lists of settings, comparisons, or metrics into tables. Keep tables left-aligned, with no bold inside cells and no emoji. Write `Yes` or `Default` instead of checkmark cells:
 
 | Setting | Default | Recommended | Impact |
-| :--- | :---: | :---: | --- |
-| `Parameter` | `0` | **`1`** | High optimization |
+| --- | --- | --- | --- |
+| `Parameter` | `0` | `1` | High optimization |
 
-### Code Examples with Expected Output
+### Code examples with expected output
 
-Show expected output for commands to help users verify results:
+Show expected output for commands so users can verify results. Every code fence carries a language: `bash` for shells, `text` for logs and output, `ini` for configuration files:
 
 ```bash
 pikman upgrade
 ```
 
-*Expected output:*
-```
+Expected output:
+
+```text
 Reading package lists... Done
 Building dependency tree... Done
 2 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.
 ```
 
----
+## Cross-linking
 
-## Cross-Linking
+### Related pages section
 
-### Related Guides Section
-
-At the bottom of each file, include a "Related Guides" section using this format:
+At the bottom of a page, you can include a compact `## Related pages` table instead of a bullet list:
 
 ```markdown
-## Related Guides
+## Related pages
 
-* [**Title**](/folder-name/page-name) — Brief description (5-8 words) explaining relevance
-* [**Another Guide**](/other-folder/another-page) — Another brief description
+| Page | What it covers |
+| --- | --- |
+| [Guide title](/folder-name/page-name) | Brief description of relevance. |
 ```
 
-**Rules:**
-- Use root-absolute page paths: start with `/`, use the folder/page structure, and leave off the extension
-- Bold the title: `[**Title**]`
-- Include a brief description (5-8 words) after an em dash (`—`)
-- Sort links alphabetically by title when possible
+Rules:
 
-### Body Text Links
+- Use root-absolute page paths: start with `/`, use the folder/page structure, and leave off the extension
+- Keep links plain; do not bold link text
+- Include a brief description after the link
+- Add at most one such section per page, and drop it when sidebar navigation already covers the links
+
+### Body text links
 
 In body text and callout boxes, use standard markdown links without bolding:
 
@@ -138,69 +111,59 @@ In body text and callout boxes, use standard markdown links without bolding:
 Check our [BIOS Checklist](/getting-started/bios-checklist) for details.
 ```
 
-**Rules:**
+Rules:
+
 - Use root-absolute page paths (`/folder/page`, no extension)
 - Do not bold the title in body text
 - Include a brief description when appropriate
 
-### Anchors and Table of Contents
+### Anchors and table of contents
 
 Table of contents links point to heading anchors (`#heading-slug`). Anchors are generated
 automatically from heading text in lowercase with hyphens (for example,
-`## Fast, Up-to-Date, and Rolling Release` becomes `#fast-up-to-date-and-rolling-release`).
+`## Fast, up-to-date, and rolling release` becomes `#fast-up-to-date-and-rolling-release`).
 When you add or rename a heading, keep any table of contents entry in sync with the new
 anchor slug.
 
----
+## Micro-formatting best practices
 
-## Micro-Formatting Best Practices
-
-### Inline Code
+### Inline code
 
 Use backticks for technical terms, variables, and commands:
 
-```
+```text
 The `pikman install` command installs packages.
 ```
 
-### Bold Leading Phrases
+Backtick everything that is a command, package, binary, path, filename, configuration key, or CLI flag. Keyboard shortcuts use `<kbd>Ctrl+Shift+C</kbd>` style.
 
-In lists, bold the leading phrase to guide the reader's eye:
+### Bold
 
-```markdown
-- **Automatic detection**: Finds running games automatically
-- **Per-game profiles**: Each game can have custom settings
-```
+Bold only UI elements such as buttons and menu entries, and rarely one critical phrase. Never bold product names in prose.
 
----
+## Checklist for new guides
 
-## Checklist for New Guides
+Before publishing a new wiki page, ensure it:
 
-Before publishing a new wiki page, ensure it includes:
+- Has a clean sentence-case title in the frontmatter and no emoji in headings
+- Opens with a clear introduction explaining the guide's purpose
+- Includes step-by-step instructions where applicable
+- Shows code examples with expected output for command guides
+- Uses `Tip`, `Warning`, and `Note` callouts for tips and warnings
+- Uses table formatting for settings and comparisons
+- Ends with a compact related-pages table when useful
 
-✅ Clean main heading (no emoji)  
-✅ Clear introduction explaining the guide's purpose  
-✅ Step-by-step instructions where applicable  
-✅ Code examples with expected output (for command guides)  
-✅ Callout boxes for tips and warnings (`💡`, `⚠️`, `ℹ️`)  
-✅ Horizontal rules separating major sections  
-✅ Table formatting for settings/comparisons  
-✅ Related Guides section at the end  
-
----
-
-## Maintaining Consistency
+## Maintaining consistency
 
 When editing existing pages:
-- Preserve the existing emoji style if already established
+
+- Use the callout components instead of emoji blockquotes
 - Add missing callouts or tables where appropriate
 - Ensure all links are current and functional
-- Use clean headings (no emojis in H1, H2, or H3)
+- Keep headings clean and sentence case, with no emoji
 
----
+<Tip>
+When in doubt, follow the style of existing guides like [Secure Boot Setup](/guides/secure-boot) or [Gaming on PikaOS](/gaming/gaming-on-pikaos).
+</Tip>
 
-> 💡 **Tip:** When in doubt, follow the style of existing guides like [Secure Boot Setup](/guides/secure-boot) or [Gaming on PikaOS](/gaming/gaming-on-pikaos).
-
----
-
-*For questions about documentation standards, contact the wiki maintainers.*
+For questions about documentation standards, contact the wiki maintainers.

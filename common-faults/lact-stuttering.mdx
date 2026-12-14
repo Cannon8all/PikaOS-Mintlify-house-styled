@@ -1,26 +1,23 @@
 ---
-title: "LACT - Fix Performance and Stuttering Issues"
-description: "Experiencing stuttering or performance drops in games on hybrid laptops with dedicated GPUs."
+title: "Fix LACT stuttering and performance issues"
+sidebarTitle: "LACT stuttering"
+description: "Games on hybrid laptops with dedicated GPUs may stutter when the GPU stays in a low-power state. Setting a manual performance level and power profile in LACT fixes it."
 ---
 
 ## Problem
 
-Experiencing **stuttering** or **performance drops** in games on hybrid laptops with dedicated GPUs.
+Games on hybrid laptops with dedicated GPUs may stutter or drop performance.
 
----
-
-## Root Cause
+## Root cause
 
 Your GPU may not be using the correct power profiles, causing it to remain in a low-power state even during demanding tasks like gaming.
 
-> 💡 **What is LACT?**  
-> Linux Advanced Control Tool (LACT) provides a GUI for controlling AMD and NVIDIA GPUs on Linux. It allows you to adjust power profiles, fan curves, and performance settings.
+<Note>LACT (Linux Advanced Control Tool) provides a GUI for controlling AMD and NVIDIA GPUs on Linux. It lets you adjust power profiles, fan curves, and performance settings.</Note>
 
----
+## Configure the GPU performance profile
 
-## Solution: Configure GPU Performance Profile
-
-### Step 1: Install LACT
+<Steps>
+<Step title="Install LACT">
 
 Open a terminal and run:
 
@@ -28,40 +25,42 @@ Open a terminal and run:
 pikman update && pikman install lact
 ```
 
-### Step 2: Launch LACT
+</Step>
+<Step title="Launch LACT">
 
-You can start LACT from your app launcher, or run it via terminal:
+Start LACT from your app launcher, or run it via terminal:
 
 ```bash
 lact
 ```
 
-**Official Package Info:** [LACT on GitHub](https://github.com/ilya-zlobintsev/LACT)
+</Step>
+<Step title="Select your dedicated GPU">
 
----
+In the main window, select your dedicated GPU from the device list.
 
-### Step 3: Configure Performance Settings
+</Step>
+<Step title="Open the OC tab">
 
-1. **Select Your Dedicated GPU**  
-   In the main window, select your dedicated GPU from the device list.
+Click the **OC** (overclocking) tab in the sidebar.
 
-2. **Navigate to OC Tab**  
-   Click on the **OC** (Overclocking) tab in the sidebar.
+</Step>
+<Step title="Set a manual performance level">
 
-3. **Adjust Performance Level**  
-   Under the **Performance** section:
-   - Find **Performance Level** dropdown
-   - Change from Automatic to Manual
+Under the Performance section, find the Performance Level dropdown and change it from Automatic to Manual.
 
-4. **Set Power Profile Mode**  
-   In the same section:
-   - Find **Power Profile Mode** dropdown
-   - Change from BOOTUP_DEFAULT to 3D_FULL_SCREEN
+</Step>
+<Step title="Set the power profile mode">
 
-5. **Apply and Save**  
-   Click the **Apply** or **Save** button to commit changes.
+In the same section, find the Power Profile Mode dropdown and change it from `BOOTUP_DEFAULT` to `3D_FULL_SCREEN`.
 
-### Step 4: Reboot (Recommended)
+</Step>
+<Step title="Apply and save">
+
+Click **Apply** or **Save** to commit the changes.
+
+</Step>
+<Step title="Reboot (recommended)">
 
 As a precaution, reboot your system after making these changes:
 
@@ -69,10 +68,15 @@ As a precaution, reboot your system after making these changes:
 sudo reboot
 ```
 
-> 💡 **Tip:** After rebooting, verify that the settings persist by checking them again in LACT before launching games.
+</Step>
+</Steps>
 
----
+<Tip>After rebooting, verify that the settings persist by checking them again in LACT before launching games.</Tip>
 
-## Related Guides
+Official package info: [LACT on GitHub](https://github.com/ilya-zlobintsev/LACT)
 
-* [**Troubleshooting Hub**](/index#troubleshooting) — All common troubleshooting guides
+## Related pages
+
+| Page | What it covers |
+| --- | --- |
+| [Troubleshooting hub](/index#troubleshooting) | All common troubleshooting guides |

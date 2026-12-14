@@ -1,33 +1,34 @@
 ---
-title: "Intel & AMD Drivers — Open-Source Graphics Stack"
-description: "> ℹ️ Overview: PikaOS uses open-source Mesa drivers as the default for Intel and AMD GPUs, providing excellent performance and compatibility out of the bo..."
+title: "Intel and AMD drivers"
+sidebarTitle: "Intel & AMD"
+description: "PikaOS uses open-source Mesa drivers as the default for Intel and AMD GPUs. The Driver Manager offers stable and development driver profiles, plus an optional proprietary AMD stack."
 ---
 
-> ℹ️ **Overview:** PikaOS uses open-source Mesa drivers as the default for Intel and AMD GPUs, providing excellent performance and compatibility out of the box. The Driver Manager provides easy access to different driver profiles including stable releases and development versions.
+PikaOS uses open-source Mesa drivers as the default for Intel and AMD GPUs, providing solid performance and compatibility out of the box. The Driver Manager gives you easy access to different driver profiles, including stable releases and development versions.
 
----
+## Basic driver profiles
 
-## Usage of Basic Profiles
+### AMD and Intel GPUs
 
-### For AMD/Intel GPUs
+| Profile | Description | Use case |
+| --- | --- | --- |
+| Mesa Stable | Official Mesa release from Debian repositories | Production systems, maximum stability |
+| Mesa Git | Development version from upstream Mesa | Testing cutting-edge features |
 
-| Profile | Description | Use Case |
-| :--- | :---: | :--- |
-| **Mesa Stable** | Official Mesa release from Debian repositories | Production systems, maximum stability |
-| **Mesa Git** | Development version from upstream Mesa | Testing cutting-edge features |
+<Tip>
+  All profiles default to the latest non-experimental drivers for optimal performance and compatibility.
+</Tip>
 
-> 💡 **Tip:** All profiles default to the latest non-experimental drivers for optimal performance and compatibility.
-
-### AMD-Specific Options
+### AMD-specific options
 
 AMD GPU users have an additional option:
 
-- Install **AMD's proprietary driver stack** directly through the Driver Manager
-  - Provides access to AMD's latest encoding technologies (AMF)
-  - Recommended for advanced users who need specific features
+- Install AMD's proprietary driver stack directly through the Driver Manager.
+- This provides access to AMD's latest encoding technologies (AMF).
+- It is recommended for advanced users who need specific features.
 
----
+## Related pages
 
-## Related Guides
-
-* [**Gaming on PikaOS**](/gaming/gaming-on-pikaos) — Gaming performance optimization
+| Page | What it covers |
+| --- | --- |
+| [Gaming on PikaOS](/gaming/gaming-on-pikaos) | Gaming performance optimization |

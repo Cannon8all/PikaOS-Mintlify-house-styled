@@ -1,100 +1,83 @@
 ---
-title: "Noctalia Shell for Niri - Complete Guide"
-description: "Complete installation and configuration guide for Noctalia-Shell on Niri desktop."
+title: "Noctalia Shell for Niri"
+sidebarTitle: "Noctalia Niri"
+description: "Installation and configuration guide for Noctalia Shell on the Niri desktop. Covers replacing Otter-Shell startup entries and keybinds, layer rules, and compositor settings."
 ---
 
-Complete installation and configuration guide for Noctalia-Shell on Niri desktop.
-
----
+This guide covers installing Noctalia Shell on Niri, disabling the Otter-Shell components, and configuring keybinds, layer rules, and compositor settings.
 
 ## Prerequisites
 
-Before editing configuration files, backup your previous configuration:
-
-```kdl
-~/.config/niri/config.kdl
-```
-
-> 💡 **Tip:** Always create a backup before modifying desktop environment configurations.
-
----
+Niri's configuration lives in `~/.config/niri/config.kdl`. Always create a backup before modifying desktop environment configurations.
 
 ## Installation
 
-Install the `noctalia-shell` package in the terminal:
+Install the `noctalia-shell` package:
 
 ```bash
 pikman install noctalia
 ```
 
----
+## Disable Otter-Shell and add Noctalia
 
-## Deactivate Otter-Shell and Add Noctalia
+Open `~/.config/niri/config.kdl`.
 
-**Open your `~/.config/niri/config.kdl`:**
+<Steps>
+  <Step title="Remove Otter-Shell components">
+    Remove or comment out (`//`) the following lines:
 
-### Step 1: Remove Otter-Shell Components
+    ```kdl
+    spawn-at-startup "otter-wallpaper"
+    spawn-at-startup "otter-osd"
+    spawn-at-startup "otter-notifications"
+    spawn-at-startup "otter-polkit"
+    spawn-at-startup "otter-idle"
+    spawn-at-startup "otter-theme-gen"
+    spawn-at-startup "otter-weather" "--watch" "900" "--write-cache"
+    spawn-at-startup "otter-search"
+    spawn-at-startup "otter-clip" "daemon"
+    spawn-at-startup "otter-bar"
+    ```
 
-Remove or comment out (`//`) the following lines:
+    If you disable `otter-polkit`, enable Polkit-Agent in the Noctalia Shell settings under **Settings → Security / Authentication / Polkit Agent**. If you disable `otter-idle`, enable idle handling under **Settings → Screenoff / Idle / Lock and Suspend**.
+  </Step>
+  <Step title="Add Noctalia to startup">
+    Add the following line to your config:
 
-```kdl
-spawn-at-startup "otter-wallpaper"
-spawn-at-startup "otter-osd"
-spawn-at-startup "otter-notifications"
-spawn-at-startup "otter-polkit"
-spawn-at-startup "otter-idle"
-spawn-at-startup "otter-theme-gen"
-spawn-at-startup "otter-weather" "--watch" "900" "--write-cache"
-spawn-at-startup "otter-search"
-spawn-at-startup "otter-clip" "daemon"
-spawn-at-startup "otter-bar"
-```
+    ```kdl
+    spawn-at-startup "noctalia"
+    ```
+  </Step>
+</Steps>
 
-> 💡 **Important Notes:**
-> 
-> - If you disable `otter-polkit`, enable `Polkit-Agent` in Noctalia-Shell settings (**Settings → Security / Authentication / Polkit Agent**)
-> - If you disable `otter-idle`, enable idle in Noctalia-Shell settings (**Settings → Screenoff / Idle / Lock and Suspend**)
+## Remove Otter-Shell keybinds
 
-### Step 2: Add Noctalia to Startup
-
-Add the following line to your config:
-
-```kdl
-spawn-at-startup "noctalia"
-```
-
----
-
-## Configure Keybinds
-
-### Remove Otter-Shell Keybinds
-
-Delete or comment out (`//`) these keybinds from your `config.kdl`:
+Delete or comment out (`//`) these keybinds from `config.kdl`:
 
 ```kdl
 Super+Alt+L { spawn "otter-lock"; }
 Mod+O { toggle-overview; }
 ```
 
----
-
-## Core Noctalia Keybinds
+## Core Noctalia keybinds
 
 ### Launcher
 
-**Replace the old keybind:**
+Replace the old keybind.
 
 Old:
+
 ```kdl
 Mod+D { spawn "otter-launcher"; }
 ```
 
 New:
+
 ```kdl
 Mod+D { spawn-sh "noctalia msg panel-toggle launcher"; }
 ```
 
-### Control Center
+### Control center
 
 Add this keybind to access the control center:
 
@@ -110,27 +93,24 @@ Add this keybind to open Noctalia settings:
 Mod+Comma { spawn-sh "noctalia msg settings-toggle"; }
 ```
 
-### Window Switcher
+### Window switcher
 
-Niri has a built-in window switcher. Choose which one you prefer:
+Niri has a built-in window switcher. Choose which one you prefer.
 
-**Option 1 - Use Niri's native:**
-```kdl
-# Keep your existing Niri window switcher
-```
+Option 1: keep your existing Niri window switcher.
 
-**Option 2 - Use Noctalia-Shell's:**
+Option 2: use Noctalia Shell's:
+
 ```kdl
 Alt+Tab { spawn-sh "noctalia msg window-switcher"; }
 ```
 
----
+## Audio keybinds
 
-## Audio Keybinds
-
-### Replace Otter-Shell Audio Bindings
+Replace the Otter-Shell audio bindings.
 
 Old:
+
 ```kdl
 XF86AudioRaiseVolume allow-when-locked=true repeat=true { spawn "otter-osd" "volume-up" "5"; }
 XF86AudioLowerVolume allow-when-locked=true repeat=true { spawn "otter-osd" "volume-down" "5"; }
@@ -138,37 +118,35 @@ XF86AudioMute allow-when-locked=true { spawn "otter-osd" "volume-mute-toggle"; }
 ```
 
 New:
+
 ```kdl
 XF86AudioRaiseVolume { spawn-sh "noctalia msg volume-up"; }
 XF86AudioLowerVolume { spawn-sh "noctalia msg volume-down"; }
 XF86AudioMute { spawn-sh "noctalia msg volume-mute"; }
 ```
 
----
+## Brightness keybinds
 
-## Brightness Keybinds
-
-### Replace Otter-Shell Brightness Bindings
+Replace the Otter-Shell brightness bindings.
 
 Old:
+
 ```kdl
 XF86MonBrightnessUp allow-when-locked=true repeat=true { spawn "otter-osd" "brightness-up" "5"; }
 XF86MonBrightnessDown allow-when-locked=true repeat=true { spawn "otter-osd" "brightness-down" "5"; }
 ```
 
 New:
+
 ```kdl
 XF86MonBrightnessUp { spawn-sh "noctalia msg brightness-up"; }
 XF86MonBrightnessDown { spawn-sh "noctalia msg brightness-down"; }
 ```
 
----
+## Wallpaper and overview configuration
 
-## Wallpaper and Overview Configuration
+To ensure the wallpaper layer renders correctly, replace the existing `layer-rule`:
 
-To ensure the wallpaper layer renders correctly, update your `layer-rule`:
-
-**Replace:**
 ```kdl
 layer-rule {
     match namespace="^otter-wallpaper$"
@@ -176,7 +154,8 @@ layer-rule {
 }
 ```
 
-**With:**
+with:
+
 ```kdl
 layer-rule {
 match namespace="^noctalia-backdrop"
@@ -184,11 +163,9 @@ place-within-backdrop true
 }
 ```
 
-> 💡 **Additional Configuration:** Check out the official [Noctalia-Shell Wiki](https://docs.noctalia.dev/noctalia/compositor-settings/niri/) for additional background and overview configuration options.
+<Note>See the official [Noctalia Shell Wiki](https://docs.noctalia.dev/noctalia/compositor-settings/niri/) for additional background and overview configuration options.</Note>
 
----
-
-## Compositor Settings
+## Compositor settings
 
 Add these settings at the bottom of your `config.kdl` file:
 
@@ -200,19 +177,12 @@ honor-xdg-activation-with-invalid-serial
 
 This enables notification actions and window activation from Noctalia components.
 
----
+## Apply changes
 
-## Apply Changes
+Restart your Niri session for all changes to take effect. You can restart without logging out: press `<kbd>Mod+Shift+E</kbd>` to exit Niri (this saves the session), then log back in or reboot your system.
 
-**Restart your Niri session to see all changes take effect.**
+## Related pages
 
-You can restart without logging out by:
-1. Press `Mod+Shift+E` to exit Niri (saves session)
-2. Log back in, or
-3. Reboot your system
-
----
-
-## Related Guides
-
-* [**Wiki Home**](/index) — Complete PikaOS documentation hub
+| Page | What it covers |
+| --- | --- |
+| [Wiki Home](/index) | Complete PikaOS documentation hub |

@@ -1,85 +1,74 @@
 ---
-title: "Blender Missing Title Bars - GNOME"
-description: "Blender has an issue on GNOME that won't display the title bar on the main window or popup windows."
+title: "Blender missing title bars on GNOME"
+sidebarTitle: "Blender title bars"
+description: "Blender does not display title bars on its main or popup windows under GNOME. This is a known upstream issue with several workarounds."
 ---
 
 ## Problem
 
 Blender has an issue on GNOME that won't display the title bar on the main window or popup windows.
 
----
+## Root cause
 
-## Root Cause
+- Blender dropped libdecor support.
+- GNOME doesn't support XDG Server Side Decorations.
 
-- **Blender** dropped libdecor support
-- **GNOME** doesn't support XDG Server Side Decorations
-
-> ⚠️ **Note:** This is a known upstream issue being tracked by Blender developers: [Issue #148350](https://projects.blender.org/blender/blender/pulls/148350)
-
----
+<Note>This is a known upstream issue being tracked by Blender developers: [Issue #148350](https://projects.blender.org/blender/blender/pulls/148350)</Note>
 
 ## Solutions
 
-### Option A: Wait for Official Fix
+### Option A: wait for the official fix
 
 The Blender team is working on resolving this issue. You can track progress at the official project page.
 
----
-
-### Option B: Launch in X11 Mode (Terminal)
+### Option B: launch in X11 mode
 
 Launch Blender from a terminal using environment variables to force X11 mode:
 
-```
+```bash
 WAYLAND_DISPLAY="" blender & disown
 ```
 
-**What this does:**
-- `WAYLAND_DISPLAY=""` - Forces X11 compatibility mode
-- `& disown` - Detaches the process so closing the terminal doesn't close Blender
+- `WAYLAND_DISPLAY=""` forces X11 compatibility mode.
+- `& disown` detaches the process so closing the terminal doesn't close Blender.
 
----
+### Option C: edit the launcher with Menu Libre
 
-### Option C: Use Menu Editor (Recommended)
+Install Menu Libre to edit the application launcher:
 
-Install **Menu Libre** to edit the application launcher:
+<Steps>
+<Step title="Install Menu Libre">
 
-#### Step 1: Install Menu Libre
-
-```
+```bash
 pikman install menulibre
 ```
 
-#### Step 2: Edit Blender Entry
+</Step>
+<Step title="Edit the Blender entry">
 
-1. Open **Menu Editor** from your app launcher
-2. Find and select **Blender** in the list
-3. Add this to the command line field:
+Open Menu Libre from your app launcher and find Blender in the list. Add this to the command line field:
 
-```
+```bash
 env WAYLAND_DISPLAY= blender %f
 ```
 
-4. Save changes
+Save the changes.
 
----
+</Step>
+</Steps>
 
-### Option D: Manual Desktop File Edit
+### Option D: edit the desktop file manually
 
-Edit the Blender desktop file directly:
+Edit the Blender desktop file directly at `~/.local/share/applications/blender.desktop`. Add or modify this line:
 
-**Location:** `~/.local/share/applications/blender.desktop`
-
-**Add or modify this line:**
-
-```
+```ini
 Exec=env WAYLAND_DISPLAY= blender %f
 ```
 
-> 💡 **Tip:** After making changes to desktop files, log out and back in for the changes to take effect.
+<Tip>After making changes to desktop files, log out and back in for the changes to take effect.</Tip>
 
----
+## Related pages
 
-## Related Guides
-
-* [**Troubleshooting Hub**](/index#troubleshooting) — All common troubleshooting guides
+| Page | What it covers |
+| --- | --- |
+| [Troubleshooting hub](/index#troubleshooting) | All common troubleshooting guides |

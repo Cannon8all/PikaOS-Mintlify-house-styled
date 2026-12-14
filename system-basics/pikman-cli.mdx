@@ -1,11 +1,12 @@
 ---
-title: "Pikman CLI - PikaOS Package Manager"
-description: "> 💡 Overview: Pikman is the unified command-line interface for managing packages, containers, and system updates in PikaOS. It provides a simple, consiste..."
+title: "Pikman CLI"
+sidebarTitle: "Pikman CLI"
+description: "Pikman is the unified command-line interface for managing packages, containers, and system updates in PikaOS. It installs software from multiple sources, including native repositories, AUR, and Fedora packages."
 ---
 
-> 💡 **Overview:** Pikman is the unified command-line interface for managing packages, containers, and system updates in PikaOS. It provides a simple, consistent way to install software from multiple sources including native repositories, AUR, Fedora packages, and more.
+Pikman is the unified command-line interface for managing packages, containers, and system updates in PikaOS. It provides a simple, consistent way to install software from multiple sources, including native repositories, AUR, Fedora packages, and more.
 
-**Quick Start:**
+## Quick start
 
 ```bash
 # Update package database
@@ -24,40 +25,36 @@ pikman remove firefox
 pikman upgrade
 ```
 
----
-
 ## Usage
 
 Pikman follows a simple command structure: `pikman <command> [options] [arguments]`
 
-### Basic Commands
+### Basic commands
 
-| Command      | Alias | Description                                                   |
-|:------------ |:-----:|:------------------------------------------------------------- |
-| `install, i` | `i`   | Install one or more packages                                  |
-| `remove, r`  | `r`   | Remove an installed package                                   |
-| `search, s`  | `s`   | Search for a package                                          |
-| `show`       | —     | Show details for a package                                    |
-| `unexport`   | —     | Unexport/Remove a program's desktop entry                     |
-| `update`     | —     | Update the list of available packages                         |
-| `upgrade`    | —     | Upgrade the system by installing/upgrading available packages |
-| `upgrades`   | —     | List the available upgrades                                   |
-| `help, h`    | `h`   | Shows a list of commands or help for one command              |
+| Command | Alias | Description |
+| --- | --- | --- |
+| `install, i` | `i` | Install one or more packages |
+| `remove, r` | `r` | Remove an installed package |
+| `search, s` | `s` | Search for a package |
+| `show` | — | Show details for a package |
+| `unexport` | — | Unexport/remove a program's desktop entry |
+| `update` | — | Update the list of available packages |
+| `upgrade` | — | Upgrade the system by installing/upgrading available packages |
+| `upgrades` | — | List the available upgrades |
+| `help, h` | `h` | Show a list of commands or help for one command |
 
----
-
-## Global Options
+## Global options
 
 Use these flags to install packages from different distributions:
 
-| Option            | Alias   | Description                                      |
-|:----------------- |:-------:|:------------------------------------------------ |
-| `--aur`           | —       | Install Arch packages (including from the AUR) | 
-| `--fedora, --dnf` | `--dnf` | Install Fedora packages                          | 
-| `--debian, --apt` | `--apt` | Install Debian packages                          | 
-| `--ubuntu`        | —       | Install Ubuntu packages                          | 
+| Option | Alias | Description |
+| --- | --- | --- |
+| `--aur` | — | Install Arch packages (including from the AUR) |
+| `--fedora, --dnf` | `--dnf` | Install Fedora packages |
+| `--debian, --apt` | `--apt` | Install Debian packages |
+| `--ubuntu` | — | Install Ubuntu packages |
 
-**Example:**
+Example:
 
 ```bash
 # Install from AUR
@@ -67,11 +64,9 @@ pikman --aur install youtube-music
 pikman --fedora install vim
 ```
 
----
+## Available commands
 
-## Available Commands
-
-### pikman install — Install Packages
+### `pikman install`
 
 Install one or more native PikaOS packages:
 
@@ -79,7 +74,7 @@ Install one or more native PikaOS packages:
 pikman install fish
 ```
 
-### pikman remove — Remove Packages
+### `pikman remove`
 
 Remove an installed package:
 
@@ -87,9 +82,12 @@ Remove an installed package:
 pikman remove fish
 ```
 
-> ⚠️ **Warning:** Use `pikman purge` for a more thorough removal of an application and its dependencies.
+<Warning>
+  Use `pikman purge` for a more thorough removal of an application and its
+  dependencies.
+</Warning>
 
-### pikman search — Find Packages
+### `pikman search`
 
 Search for available packages:
 
@@ -97,7 +95,7 @@ Search for available packages:
 pikman search fish
 ```
 
-### pikman show — Package Details
+### `pikman show`
 
 Display detailed information about a package:
 
@@ -105,7 +103,7 @@ Display detailed information about a package:
 pikman show firefox
 ```
 
-### pikman upgrade — Upgrade System
+### `pikman upgrade`
 
 Upgrade all installed packages to their latest versions:
 
@@ -113,9 +111,7 @@ Upgrade all installed packages to their latest versions:
 pikman upgrade
 ```
 
----
-
-## System Updates
+## System updates
 
 For system-wide updates, use:
 
@@ -123,23 +119,21 @@ For system-wide updates, use:
 pikman update
 ```
 
-> 💡 **Best Practice:** Schedule regular updates to keep your system secure and up-to-date with the latest packages.
+<Tip>Schedule regular updates to keep your system secure and up to date with the latest packages.</Tip>
 
----
+## Native application management
 
-## Native Application Management
+Pikman can search for, install, and remove native applications found in its optimized repository.
 
-Pikman can be used to search for, install, and remove native applications found in its optimized repository.
+### Search for an application
 
-**Searching:**
-
-To search for an application in the repository use the `search` command:
+To search for an application in the repository, use the `search` command:
 
 ```bash
 pikman search fish
 ```
 
-**Installing:**
+### Install an application
 
 Once you have found the name of the application as it is listed in the repository, install it with the `install` command:
 
@@ -147,9 +141,12 @@ Once you have found the name of the application as it is listed in the repositor
 pikman install fish
 ```
 
-> ✅ **Note:** Applications installed by Pikman in the CLI will automatically appear in your application launcher with no additional steps required.
+<Note>
+  Applications installed by Pikman in the CLI automatically appear in your
+  application launcher, with no additional steps required.
+</Note>
 
-**Removing:**
+### Remove an application
 
 To remove a package, use the `remove` command:
 
@@ -157,13 +154,11 @@ To remove a package, use the `remove` command:
 pikman remove fish
 ```
 
----
+## Container management
 
-## Container Management
+Pikman allows you to install packages from other distributions using the global option flags, through an implementation of APX. This creates isolated containers for cross-distribution compatibility.
 
-Pikman allows you to install packages from other distributions using Global Options flags through an implementation of APX. This creates isolated containers for cross-distribution compatibility.
-
-### Creating Your First Container Package
+### Create a container package
 
 Initialize the container you wish to install a package from:
 
@@ -171,21 +166,24 @@ Initialize the container you wish to install a package from:
 pikman --aur init
 ```
 
-Pikman will initialize a new container by downloading the appropriate files and setting them within the APX application.
+Pikman initializes a new container by downloading the appropriate files and setting them within the APX application.
 
-> 💡 **Tip:** Replace `--aur` with your preferred distribution flag (`--fedora`, `--debian`, etc.).
+<Tip>Replace `--aur` with your preferred distribution flag (`--fedora`, `--debian`, etc.).</Tip>
 
-### Installing Your First Container Package
+### Install a container package
 
-Ensure you use the exact package name that your container's distribution uses:
+Use the exact package name that your container's distribution uses:
 
 ```bash
 pikman --aur install youtube-music
 ```
 
-> ⚠️ **Warning:** If the installation fails, verify the exact package name in your target distribution. An incorrect name will cause the installation to fail.
+<Warning>
+  If the installation fails, verify the exact package name in your target
+  distribution. An incorrect name will cause the installation to fail.
+</Warning>
 
-### Exporting to Application Launcher
+### Export to the application launcher
 
 Make container packages visible in your GUI application launcher:
 
@@ -193,7 +191,7 @@ Make container packages visible in your GUI application launcher:
 pikman --aur export youtube-music
 ```
 
-### Removing from Application Launcher
+### Remove from the application launcher
 
 Remove a package from the launcher without uninstalling it:
 
@@ -201,12 +199,15 @@ Remove a package from the launcher without uninstalling it:
 pikman --aur unexport youtube-music
 ```
 
-> ℹ️ **Info:** Unexporting only removes the launcher entry, not the installed application. Use `remove` to uninstall from your system.
+<Note>
+  Unexporting only removes the launcher entry, not the installed application.
+  Use `remove` to uninstall from your system.
+</Note>
 
----
+## Related pages
 
-## Related Guides
-
-* [**Pikman GUI**](/system-basics/pikman-gui) — Graphical software manager for package management
-* [**Repository Management**](/system-basics/repositories) — Configure software sources and repositories
-* [**Pika Welcome App**](/system-basics/pika-welcome) — Central configuration interface for new users
+| Page | What it covers |
+| --- | --- |
+| [Pikman GUI](/system-basics/pikman-gui) | Graphical software manager for package management |
+| [Repositories](/system-basics/repositories) | Configure software sources and repositories |
+| [Pika Welcome](/system-basics/pika-welcome) | Central configuration interface for new users |

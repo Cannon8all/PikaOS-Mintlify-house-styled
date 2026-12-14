@@ -1,96 +1,62 @@
 ---
-title: "Auto-Mount Disks with GNOME Disk Utility"
-description: "Additional disks not staying mounted after clicking them in a file manager is a common issue. This guide shows how to configure persistent disk mounting u..."
+title: "Automount disks with GNOME Disk Utility"
+sidebarTitle: "Automount disks"
+description: "Additional disks mount temporarily when you click them in the file manager but do not stay mounted after reboot. This guide shows how to configure persistent mounting with GNOME Disk Utility."
 ---
 
-**Additional disks not staying mounted after clicking them in a file manager is a common issue.** This guide shows how to configure persistent disk mounting using the GUI-based `GNOME Disk Utility`.
-
----
+Additional disks not staying mounted after clicking them in a file manager is a common issue. This guide shows how to configure persistent disk mounting using the GUI-based GNOME Disk Utility.
 
 ## Problem
 
-When you click on additional drives or partitions in your graphical file manager, they mount temporarily but **don't stay mounted after reboot**. You need to manually remount them each time.
+When you click on additional drives or partitions in your graphical file manager, they mount temporarily but don't stay mounted after reboot. You have to remount them manually each time.
 
-### Root Cause
+### Root cause
 
-This occurs because disks are not properly configured in `/etc/fstab` (the system file that defines persistent mounts). While you could edit this file manually via command line, the `GNOME Disk Utility` provides a user-friendly graphical interface for this task.
+This happens because the disks are not configured in `/etc/fstab`, the system file that defines persistent mounts. You could edit this file manually from the command line, but GNOME Disk Utility provides a graphical interface for the task.
 
----
+## Configure persistent mounts
 
-## Solution: Configure Persistent Mounts
+<Note>
+  Your actual device names, serial numbers, and UUIDs will differ from the examples in this guide. Always verify you're configuring the correct drive.
+</Note>
 
-### Step 1: Install GNOME Disk Utility
+<Steps>
+  <Step title="Install GNOME Disk Utility">
+    Install the disk management tool from the PikaOS repositories:
 
-Install the disk management tool from PikaOS repositories:
+    ```bash
+    pikman install gnome-disk-utility
+    ```
 
-```bash
-pikman install gnome-disk-utility
-```
+    Alternatively, search for "Disks" in Cosmic Store or Discover, or type `disks` in the application menu to launch the GUI utility.
+  </Step>
+  <Step title="Launch Disk Utility">
+    Open the application from your menu or by running:
 
-**Alternative installation methods:**
-- **Software Center:** Search for "Disks" in Cosmic Store/Discover
-- **Application Menu:** Type disks to launch the GUI utility
+    ```bash
+    disks
+    ```
 
-### Step 2: Launch Disk Utility
+    The window appears as "Disks - Disk Image Writer" or simply "Disks".
+  </Step>
+  <Step title="Select the target drive">
+    In the left sidebar, click your target disk or partition. The main panel shows information about the selected volume. Verify it's the correct drive by checking size and mount point.
+  </Step>
+  <Step title="Open the mount options">
+    Look for the second box from the left under the partition diagram. This section is labeled "Additional Partition Options" or similar. Click it to expand the options panel.
+  </Step>
+  <Step title="Configure persistent mounting">
+    Uncheck the option labeled `User Session Defaults` so you can customize mount behavior beyond user session settings. Then check `Mount at system startup` so the disk mounts automatically when your system boots.
+  </Step>
+  <Step title="Set a display name">
+    Enter a descriptive name for the drive. It appears in your file manager sidebar and in Steam's external storage list if you use Steam. Consistent names like "Games Drive", "Media Storage", or "Backup Volume" keep things clear.
+  </Step>
+  <Step title="Save the configuration">
+    Click **OK** to save your mount configuration. The drive should mount immediately. Verify it remains accessible after rebooting.
+  </Step>
+</Steps>
 
-Open the application from your menu or by running:
-
-```bash
-disks
-```
-
-The application will display as **"Disks - Disk Image Writer"** or simply **"Disks"**.
-
----
-
-## Configure Mount Options
-
-> 💡 **Note:** Your actual device names, serial numbers, and UUIDs will differ from the examples below. Always verify you're configuring the correct drive.
-
-### 1. Select Target Drive
-
-1. In the left sidebar, **click on your target disk/partition**
-2. The main panel shows information about the selected volume
-3. Verify it's the correct drive by checking size and mount point
-
-### 2. Access Mount Options
-
-1. Look for the **second box from the left** under the partition diagram
-2. This section is labeled **"Additional Partition Options"** or similar
-3. Click to expand the options panel
-
-### 3. Configure Persistent Mounting
-
-#### Deselect User Session Defaults
-
-- **Uncheck** the option labeled `User Session Defaults`
-- This allows you to customize mount behavior beyond user session settings
-
-#### Enable System Startup Mount
-
-- **Check** the box for `Mount at system startup`
-- This ensures the disk mounts automatically when your system boots
-
-### 4. Set Display Name
-
-Enter a **user-friendly display name** for the drive:
-- This name appears in your file manager sidebar
-- Also visible in Steam's external storage list (if using Steam)
-- Choose something descriptive and easy to identify
-
-> 💡 **Tip:** Use consistent naming conventions like "Games Drive", "Media Storage", or "Backup Volume" for clarity.
-
----
-
-## Complete Configuration
-
-After making all changes:
-
-1. Click **OK** to save your mount configuration
-2. The drive should now be mounted immediately
-3. Verify it remains accessible after rebooting
-
-### Verification Steps
+## Verify the configuration
 
 To confirm your configuration is correct:
 
@@ -105,55 +71,57 @@ mount | grep your-drive-label
 findmnt your-drive-label-or-mount-point
 ```
 
----
+## Notes
 
-## Important Notes
+### Steam integration
 
-### Steam Integration
+If Steam was open during the configuration changes:
 
-**If Steam was open during configuration changes:**
-1. **Close Steam completely** (ensure it's not running in system tray)
-2. **Reopen Steam** to refresh the drive list
-3. Your newly mounted drive should now appear in Steam's external storage options
+1. Close Steam completely, including any system tray instance.
+2. Reopen Steam to refresh the drive list.
+3. Your newly mounted drive appears in Steam's external storage options.
 
-> 💡 **Tip:** Always close Steam before modifying disk configurations to avoid stale device lists.
+<Tip>
+  Always close Steam before modifying disk configurations to avoid stale device lists.
+</Tip>
 
-### File System Compatibility
+### Filesystem compatibility
 
-- Ensure your partition uses a **Linux-compatible filesystem** (EXT4, XFS, Btrfs) for best compatibility
-- NTFS/FAT32 partitions may have different mount requirements
-- Encrypted drives require additional configuration steps
-
----
+- Use a Linux-compatible filesystem (EXT4, XFS, Btrfs) for the best compatibility.
+- NTFS and FAT32 partitions may have different mount requirements.
+- Encrypted drives require additional configuration steps.
 
 ## Troubleshooting
 
-### Disk Still Not Mounting After Reboot?
+### Disk still not mounting after reboot?
 
-1. **Verify fstab entry exists:**
-   ```bash
-   cat /etc/fstab
-   ```
+<Steps>
+  <Step title="Verify the fstab entry exists">
+    ```bash
+    cat /etc/fstab
+    ```
+  </Step>
+  <Step title="Check mount point permissions">
+    ```bash
+    ls -la /mnt/your-mount-point
+    sudo chown $USER:$USER /mnt/your-mount-point
+    ```
+  </Step>
+  <Step title="Review system logs for errors">
+    ```bash
+    journalctl -xe | grep -i mount
+    ```
+  </Step>
+</Steps>
 
-2. **Check mount point permissions:**
-   ```bash
-   ls -la /mnt/your-mount-point
-   sudo chown $USER:$USER /mnt/your-mount-point
-   ```
+### GUI options grayed out?
 
-3. **Review system logs for errors:**
-   ```bash
-   journalctl -xe | grep -i mount
-   ```
+- Run Disk Utility with appropriate permissions.
+- Some drives may require unmounting before configuration changes.
+- Check whether the drive is in use by another process.
 
-### GUI Options Grayed Out?
+## Related pages
 
-- Ensure you're running Disk Utility with appropriate permissions
-- Some drives may require unmounting before configuration changes
-- Check if the drive is in use by another process
-
----
-
-## Related Guides
-
-* [**GNOME Layouts Guide**](/customization/gnome-layouts) — Desktop customization tools
+| Page | What it covers |
+| --- | --- |
+| [GNOME Layouts](/customization/gnome-layouts) | Desktop customization tools |

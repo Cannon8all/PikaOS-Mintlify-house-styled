@@ -1,59 +1,71 @@
 ---
-title: "CUPS Printer Stack Installation Guide"
-description: "Printers aren't working in PikaOS by default due to security considerations. This guide explains how to install and configure the CUPS (Common Unix Printi..."
+title: "Install the CUPS printing stack"
+sidebarTitle: "CUPS printers"
+description: "Printers do not work in PikaOS by default because the CUPS printing stack is excluded from default installations. This guide shows how to install and configure the CUPS (Common Unix Printing System) stack."
 ---
 
-**Printers aren't working in PikaOS by default due to security considerations.** This guide explains how to install and configure the CUPS (Common Unix Printing System) printing stack.
-
----
+Printers aren't working in PikaOS by default due to security considerations. This guide explains how to install and configure the CUPS (Common Unix Printing System) printing stack.
 
 ## Problem
 
-Your printer is not detected, or print jobs fail silently when attempting to print from applications.
+Your printer is not detected, or print jobs fail silently when you attempt to print from applications.
 
-### Root Cause
+### Root cause
 
-The **`CUPS Printer Stack`** is intentionally excluded from default PikaOS installations due to security concerns and minimal usage patterns in containerized environments. However, it's easily installable for users who need printing functionality.
+The CUPS printing stack is intentionally excluded from default PikaOS installations due to security concerns and minimal usage in containerized environments. You can install it easily if you need printing functionality.
 
----
+## Install CUPS components
 
-## Solution: Install CUPS Components
-
-### Option A: Graphical Interface (Recommended)
+### Option A: graphical interface (recommended)
 
 Use your system settings application to add printers through the graphical interface:
 
-1. Open **Settings** → **Printers**
-2. Click **Add Printer**
-3. Follow the wizard to detect and configure your printer
+<Steps>
+  <Step title="Open printer settings">
+    Open **Settings** → **Printers**.
+  </Step>
+  <Step title="Add the printer">
+    Click **Add Printer**.
+  </Step>
+  <Step title="Complete the wizard">
+    Follow the wizard to detect and configure your printer.
+  </Step>
+</Steps>
 
-> 💡 **Tip:** Most modern printers will be automatically detected and configured with appropriate drivers.
+<Tip>
+  Most modern printers are detected and configured automatically with appropriate drivers.
+</Tip>
 
-### Option B: Command Line Installation
+### Option B: command line
 
-For advanced users or server environments, install all required components via terminal:
+For advanced users or server environments, install all required components from a terminal:
 
 ```bash
 pikman install cups cups-filters cups-pk-helper printer-driver-all
 ```
 
-**Components installed:**
-- cups - Core printing system daemon and tools
-- `cups-filters` - Filters for various document formats
-- `cups-pk-helper` - PolicyKit helper for privileged operations
-- `printer-driver-all` - Comprehensive driver collection for all printer brands
+The command installs:
 
----
+- `cups`: core printing system daemon and tools
+- `cups-filters`: filters for various document formats
+- `cups-pk-helper`: PolicyKit helper for privileged operations
+- `printer-driver-all`: comprehensive driver collection for all printer brands
 
-## Post-Installation Steps
+## After installation
 
-After installing CUPS components:
+<Steps>
+  <Step title="Reboot">
+    Reboot your system so all services start correctly.
+  </Step>
+  <Step title="Add your device">
+    Open **Settings** → **Printers** to add your device.
+  </Step>
+  <Step title="Complete setup">
+    Follow the detection wizard to finish the setup.
+  </Step>
+</Steps>
 
-1. **Reboot your system** to ensure all services start correctly
-2. Open **Settings → Printers** to add your device
-3. Follow the detection wizard to complete setup
-
-### Verify Installation
+### Verify the installation
 
 Check that CUPS is running:
 
@@ -61,31 +73,32 @@ Check that CUPS is running:
 systemctl status cups
 ```
 
-Expected output should show `active (running)`.
-
----
+The output should show `active (running)`.
 
 ## Troubleshooting
 
-### Printer Still Not Detected?
+### Printer still not detected?
 
-1. **Check USB/Network Connection:**
-   ```bash
-   lsusb  # For USB printers
-   ip a   # Verify network connectivity for network printers
-   ```
+<Steps>
+  <Step title="Check the connection">
+    ```bash
+    lsusb  # For USB printers
+    ip a   # Verify network connectivity for network printers
+    ```
+  </Step>
+  <Step title="Restart the CUPS service">
+    ```bash
+    sudo systemctl restart cups
+    ```
+  </Step>
+  <Step title="Check the printer queue status">
+    ```bash
+    lpstat -p
+    ```
+  </Step>
+</Steps>
 
-2. **Restart CUPS Service:**
-   ```bash
-   sudo systemctl restart cups
-   ```
-
-3. **Check Printer Queue Status:**
-   ```bash
-   lpstat -p
-   ```
-
-### Print Jobs Stuck in Queue?
+### Print jobs stuck in the queue?
 
 Clear the print queue:
 
@@ -97,8 +110,8 @@ cupsenable <printer-name>
 
 Replace `<printer-name>` with your actual printer name from `lpstat -p`.
 
----
+## Related pages
 
-## Related Guides
-
-* [**GNOME Layouts Guide**](/customization/gnome-layouts) — Desktop customization tools
+| Page | What it covers |
+| --- | --- |
+| [GNOME Layouts](/customization/gnome-layouts) | Desktop customization tools |

@@ -1,81 +1,71 @@
 ---
-title: "PikaOS Additions — System Enhancements & Packages"
-description: "> ℹ️ Overview: This guide documents additional tools, meta-packages, and system enhancements included in PikaOS beyond the core installation. These additi..."
+title: "Additional packages and tools"
+sidebarTitle: "Additions"
+description: "PikaOS ships additional tools, meta-packages, and system enhancements beyond the core installation. These additions provide specialized functionality for gaming, content creation, laptop hardware management, and advanced GPU configurations."
 ---
 
-> ℹ️ **Overview:** This guide documents additional tools, meta-packages, and system enhancements included in PikaOS beyond the core installation. These additions provide specialized functionality for gaming, content creation, laptop hardware management, and advanced GPU configurations.
+PikaOS ships additional tools, meta-packages, and system enhancements beyond the core installation. These additions provide specialized functionality for gaming, content creation, laptop hardware management, and advanced GPU configurations.
 
----
+## System tools and utilities
 
-## System Tools & Utilities
+### NVIDIA Optimus support
 
-### NVIDIA Optimus Support
+| Tool | Purpose | Usage context |
+| --- | --- | --- |
+| `prime-run` | CLI wrapper that enables Optimus for command-line applications | Run specific apps on the dedicated GPU without a full session switch |
+| GPU Selector (KDE Plasma) | GUI tool for selecting the active GPU in multi-GPU systems | KDE Plasma desktop environments with hybrid graphics |
 
-| Tool | Purpose | Usage Context |
-| :--- | :--- | :---: |
-| **`prime-run`** | CLI wrapper to enable Optimus for command-line applications | Run specific apps on dedicated GPU without full session switch |
-| **GPU Selector (KDE Plasma)** | GUI tool for selecting active GPU in multi-GPU systems | KDE Plasma desktop environments with hybrid graphics |
+### CPU scheduler and performance
 
-### CPU Scheduler & Performance
+- `scx` — scalable Linux CPU scheduler, included by default
+- `ananicy-cpp` — automatic process priority tuning for better responsiveness
+- PikaOS Kernel Manager — GUI interface to change SCX schedulers and kernel parameters
 
-- **scx** — Scalable Linux CPU scheduler included by default
-- **`ananicy-cpp`** — Automatic process priority tuning for better responsiveness
-- **PikaOS Kernel Manager** — GUI interface to change SCX schedulers and kernel parameters
+## Gaming and multimedia packages
 
----
+### Meta-packages
 
-## Gaming & Multimedia Packages
+| Package | Contents | Use case |
+| --- | --- | --- |
+| `pika-hhd-meta` | Gamescope-session, inputplumber | Handheld gaming optimization (Steam Deck-style experience) |
+| `pika-gaming-meta` | `pika-multimedia-meta`, Wine Staging, Steam, Lutris, and more | Complete gaming suite installation |
+| `pika-multimedia-meta` | All codecs, GStreamer, VAAPI, VDPAU (64-bit and 32-bit) | Hardware-accelerated media playback across architectures |
 
-### Meta-Packages Available
+## Developer tools and repositories
 
-| Package | Contents | Use Case |
-| :--- | :--- | :---: |
-| **`pika-hhd-meta`** | Gamescope-session, inputplumber | Handheld gaming optimization (Steam Deck-style experience) |
-| **`pika-gaming-meta`** | pika-multimedia-meta, Wine Staging, Steam, Lutris, and more | Complete gaming suite installation |
-| **`pika-multimedia-meta`** | All codecs, GStreamer, VAAPI, VDPAU (64-bit & 32-bit) | Hardware-accelerated media playback across architectures |
+- OBS GameCapture — enhanced screen recording for gaming content
+- multiatium — multi-monitor AMD display management tools
+- Vulkan Switcher wrappers (AMD GPUs) — simplify Vulkan API selection for different games
 
----
-
-## Developer Tools & Repositories
-
-- **OBS GameCapture** — Enhanced screen recording for gaming content
-- **multiatium** — Multi-monitor AMD display management tools
-- **Vulkan Switcher Wrappers (AMD GPUs)** — Simplify Vulkan API selection for different games
-
----
-
-## Laptop Hardware Management
+## Laptop hardware management
 
 Device-specific packages for enhanced laptop functionality:
 
-| Tool | Vendor/Function | Description |
-| :--- | :--- | :---: |
-| **lact** | General | AMD GPU temperature and fan control daemon |
-| **asusctl** | ASUS | ASUS laptop hardware management (RGB, fans, power modes) |
-| **supergfxctl** | Intel/AMD | Switchable graphics management for hybrid laptops |
-| **corectrl** | General | Hardware sensor monitoring and fan curve control |
-| **`nvidia-dlss-switcher`** | NVIDIA | Quick DLSS feature toggling without game restart |
-| **xone / xpadneo** | Xbox Controllers | Enhanced Xbox controller support with custom mappings |
+| Tool | Vendor/function | Description |
+| --- | --- | --- |
+| lact | General | AMD GPU temperature and fan control daemon |
+| asusctl | ASUS | ASUS laptop hardware management (RGB, fans, power modes) |
+| supergfxctl | Intel/AMD | Switchable graphics management for hybrid laptops |
+| corectrl | General | Hardware sensor monitoring and fan curve control |
+| `nvidia-dlss-switcher` | NVIDIA | Quick DLSS feature toggling without restarting the game |
+| xone / xpadneo | Xbox controllers | Enhanced Xbox controller support with custom mappings |
 
-> 💡 **Tip:** Most device-specific tools are auto-detected and installed via the PikaOS Device Manager during initial setup.
+<Tip>
+Most device-specific tools are auto-detected and installed via the PikaOS Device Manager during initial setup.
+</Tip>
 
----
+## Legacy compatibility package
 
-## Legacy Compatibility Package
+### AMDGPU backlight blacklist (optional)
 
-### AMDGPU Backlight Blacklist (Optional)
+The `amdgpu-backlight-blacklist` package fixes brightness controls on specific Lenovo AMD laptops, but it breaks brightness controls on 99% of other AMD laptops. Install it only if you are experiencing backlight issues on a supported Lenovo model.
 
-| Feature | Details |
-| :--- | :---: |
-| **Package Name** | `amdgpu-backlight-blacklist` |
-| **Purpose** | Fixes brightness controls on specific Lenovo AMD laptops |
-| **Side Effect** | Breaks brightness controls on 99% of AMD laptops |
-| **Recommendation** | Install only if experiencing backlight issues on supported Lenovo models |
+<Warning>
+This package is not recommended for general use. Only install it if you have confirmed compatibility issues with your specific Lenovo AMD laptop model.
+</Warning>
 
-> ⚠️ **Warning:** This package is not recommended for general use. Only install if you have confirmed compatibility issues with your specific Lenovo AMD laptop model.
+## Related pages
 
----
-
-## Related Guides
-
-* [**Device Manager**](/system-basics/pikaos-device-manager) — Complete hardware management interface
+| Page | What it covers |
+| --- | --- |
+| [Device Manager](/system-basics/pikaos-device-manager) | Complete hardware management interface |

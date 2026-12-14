@@ -1,37 +1,34 @@
 ---
-title: "NVIDIA Drivers in PikaOS"
-description: "PikaOS provides comprehensive support for NVIDIA GPUs through multiple driver profiles, making it easy to choose the right configuration for your needs."
+title: "NVIDIA drivers"
+sidebarTitle: "NVIDIA drivers"
+description: "PikaOS supports NVIDIA GPUs through multiple driver profiles, including versions from 550 onward, beta releases, and clearly labeled experimental builds."
 ---
 
-PikaOS provides comprehensive support for NVIDIA GPUs through multiple driver profiles, making it easy to choose the right configuration for your needs.
+PikaOS provides comprehensive support for NVIDIA GPUs through multiple driver profiles, so you can pick the configuration that fits your hardware and compatibility needs.
 
----
-
-### Select Different NVIDIA Driver Versions
+## Select a driver version
 
 PikaOS provides a wide selection of NVIDIA drivers from version 550 onward, including:
 
-- **Beta releases** - Latest features and improvements
-- **New Branch releases** - Cutting-edge driver versions for testing
+- Beta releases with the latest features and improvements.
+- New Branch releases with cutting-edge driver versions for testing.
 
-This is ideal for users who need older versions for compatibility with specific applications or want to test the newest builds before they become stable.
+You can also install older versions for compatibility with specific applications, or test the newest builds before they become stable.
 
----
+## Driver version compatibility
 
-## Important Warnings
+When selecting a driver version, keep these considerations in mind:
 
-### Driver Version Compatibility
+- Kernel requirements: older drivers may require rolling back to a compatible kernel version.
+- Version mismatches: mismatched driver and kernel versions can cause kernel panics and prevent the system from booting.
+- Experimental builds are clearly labeled in **Device Manager** and are never set as defaults.
 
-When selecting different NVIDIA driver versions, be aware of these considerations:
+<Tip>
+  Check the [PikaOS Discord](https://discord.gg/Ky4tUXkMZE) before downgrading to an older driver version. Other users may have encountered similar compatibility issues with documented solutions.
+</Tip>
 
-- **Kernel requirements** - Older drivers may require rolling back to a compatible kernel version
-- **Version mismatches** - Using mismatched driver and kernel versions can cause kernel panics and prevent the system from booting
-- **Experimental builds** - Experimental drivers are clearly labeled in the Device Manager and never set as defaults
+## Related pages
 
-> 💡 **Recommendation:** Always check the [PikaOS Discord](https://discord.gg/Ky4tUXkMZE) before downgrading to an older driver version. Other users may have encountered similar compatibility issues with documented solutions.
-
----
-
-## Related Guides
-
-* [**NVIDIA 580 Legacy Setup**](/hardware-and-drivers/nvidia-580-legacy-setup) — Legacy configuration for NVIDIA GPU systems
+| Page | What it covers |
+| --- | --- |
+| [NVIDIA 580 legacy setup](/hardware-and-drivers/nvidia-580-legacy-setup) | Legacy configuration for NVIDIA GPU systems |

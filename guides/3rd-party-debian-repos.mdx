@@ -1,19 +1,18 @@
 ---
-title: "3rd-Party Debian Repositories Setup Guide"
-description: "PikaOS is based on Debian, but some 3rd-party repositories may fail to install correctly due to codename mismatches. This guide explains how to manually s..."
+title: "Third-party Debian repositories"
+sidebarTitle: "3rd-party repos"
+description: "Some third-party repository setup scripts fail on PikaOS because they detect the pika codename, which is not a valid Debian distribution name. This guide shows how to pass a valid Debian codename to the setup script manually."
 ---
 
-PikaOS is based on Debian, but some 3rd-party repositories may fail to install correctly due to codename mismatches. This guide explains how to manually specify valid Debian codenames.
+PikaOS is based on Debian, but some third-party repositories may fail to install correctly due to codename mismatches. This guide explains how to manually specify valid Debian codenames.
 
----
+## Why installation fails
 
-## Problem Description
+You've added a third-party repository for an application, but the installation fails or reports an invalid distribution name.
 
-You've added a 3rd-party repository for an application, but the installation fails or reports invalid distribution names.
+### Root cause
 
-### Root Cause
-
-Many 3rd-party applications provide automated setup scripts that attempt to detect your distribution:
+Many third-party applications provide automated setup scripts that attempt to detect your distribution:
 
 ```bash
 curl -1sLf
@@ -21,19 +20,16 @@ curl -1sLf
 | sudo -E bash
 ```
 
-**The Issue:** These scripts expect standard Debian codenames like sid or trixie, but on PikaOS they receive pika which is **not a valid Debian distribution name**. This causes repository setup to fail unless the 3rd-party repo has created a specific `Pika` branch (which is uncommon).
+These scripts expect standard Debian codenames like `sid` or `trixie`, but on PikaOS they receive `pika`, which is not a valid Debian distribution name. Repository setup fails unless the third-party repo has created a specific `Pika` branch, which is uncommon.
 
----
-
-## Solution: Specify Valid Codename Manually
+## Specify a valid codename manually
 
 Manually provide a valid Debian codename when running the installation script. Use either:
-- trixie (Debian testing) - Recommended for stability
-- sid (Debian unstable) - For latest packages
 
-### Modified Command Format
+- `trixie` (Debian testing), recommended for stability
+- `sid` (Debian unstable), for the latest packages
 
-Add `distro` and `codename` parameters before bash:
+Add the `distro` and `codename` parameters before `bash`:
 
 ```bash
 curl -1sLf \
@@ -41,36 +37,42 @@ curl -1sLf \
 | sudo -E distro=debian codename=trixie bash
 ```
 
-> 💡 **Tip:** Always verify the script URL is from an official source before running it with elevated privileges.
+<Tip>
+  Always verify the script URL is from an official source before running it with elevated privileges.
+</Tip>
 
----
+## Apply the pattern to other repositories
 
-### General Pattern for Other Repositories
+For any third-party Debian repository setup script:
 
-For any 3rd-party Debian repository setup script:
+<Steps>
+  <Step title="Inspect the script">
+    Download and inspect the script first. This is optional but recommended.
+  </Step>
+  <Step title="Add the parameters">
+    Pass `distro=debian codename=trixie` to the script.
+  </Step>
+  <Step title="Run it with sudo">
+    Pipe the script to bash with the parameters: `| sudo -E distro=debian codename=trixie bash`.
+  </Step>
+</Steps>
 
-1. **Download and inspect** the script first (optional but recommended)
-2. **Add parameters:** `distro=debian codename=trixie`
-3. **Pipe to bash with `sudo`:** `| sudo -E distro=debian codename=trixie bash`
+## Considerations
 
----
+### Security and compatibility
 
-## Important Considerations
+- Verify repository sources before adding them to your system.
+- Test applications after installation to ensure compatibility.
+- Monitor for updates from third-party maintainers.
 
-### Security & Compatibility
+### When not to use this method
 
-- **Verify repository sources** before adding them to your system
-- **Test applications** after installation to ensure compatibility
-- **Monitor for updates** from 3rd-party maintainers
+- The application provides a native PikaOS package. Use that instead.
+- The repository already supports Debian testing or unstable directly.
+- You are setting up a critical production system where stability is paramount.
 
-### When NOT to Use This Method
+## Related pages
 
-- If the application provides a native PikaOS package (use that instead)
-- If the repository already supports Debian testing/unstable directly
-- For critical production systems where stability is paramount
-
----
-
-## Related Guides
-
-* [**Documentation Guidelines**](/getting-involved/documentation-guidelines) — Markdown standards reference
+| Page | What it covers |
+| --- | --- |
+| [Documentation guidelines](/getting-involved/documentation-guidelines) | Markdown standards reference |

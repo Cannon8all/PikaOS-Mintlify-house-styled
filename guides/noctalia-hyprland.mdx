@@ -1,39 +1,32 @@
 ---
-title: "Noctalia-Shell V5 for Hyprland"
-description: "Complete installation and configuration guide for Noctalia-Shell on Hyprland desktop."
+title: "Noctalia Shell for Hyprland"
+sidebarTitle: "Noctalia Hyprland"
+description: "Installation and configuration guide for Noctalia Shell V5 on the Hyprland desktop. Covers replacing Otter-Shell components, keybinds, and window rules."
 ---
 
-Complete installation and configuration guide for Noctalia-Shell on Hyprland desktop.
-
----
+This guide covers installing Noctalia Shell V5 on Hyprland, disabling the Otter-Shell components, and configuring keybinds and window rules for Noctalia.
 
 ## Prerequisites
 
-Before editing configuration files, backup your previous configuration:
+Back up your current Hyprland configuration before editing:
 
 ```bash
 cp -r ~/.config/hypr ~/.config/hypr.backup
 ```
 
-Backup location: `~/.config/hypr`
-
----
+This copies `~/.config/hypr` to `~/.config/hypr.backup`.
 
 ## Installation
 
-Install the `noctalia-shell` package in the terminal:
+Install the `noctalia-shell` package:
 
 ```bash
 pikman install noctalia
 ```
 
----
+## Disable Otter-Shell
 
-## Deactivate `Otter-Shell`
-
-**Open your `~/.config/hypr/exec.lua`:**
-
-Remove or comment out (`--`) the following lines:
+Open `~/.config/hypr/exec.lua` and remove or comment out (`--`) the following lines:
 
 ```lua
 hl.exec_cmd("otter-wallpaper")
@@ -48,67 +41,64 @@ hl.exec_cmd("otter-clip daemon")
 hl.exec_cmd("otter-bar")
 ```
 
-> 💡 **Important Notes:**
-> 
-> - If you disable `otter-polkit`, enable `Polkit-Agent` in Noctalia-Shell settings (**Settings → Security / Authentication / Polkit Agent**)
-> - If you disable `otter-idle`, enable idle in Noctalia-Shell settings (**Settings → Screenoff / Idle / Lock and Suspend**)
+<Note>
+- If you disable `otter-polkit`, enable Polkit-Agent in the Noctalia Shell settings under **Settings → Security / Authentication / Polkit Agent**.
+- If you disable `otter-idle`, enable idle handling in the Noctalia Shell settings under **Settings → Screenoff / Idle / Lock and Suspend**.
+</Note>
 
----
+## Add Noctalia Shell
 
-## Add Noctalia-Shell
-
-Add the following to your `~/.config/hypr/exec.lua`:
+Add the following to `~/.config/hypr/exec.lua`:
 
 ```lua
 hl.exec_cmd("noctalia")
 ```
 
----
+## Configure keybinds
 
-## Configure Keybinds
+Open `~/.config/hypr/keybinds.lua`.
 
-### Core Noctalia-Shell Keybinds
+### Core Noctalia keybinds
 
-**Open your `~/.config/hypr/keybinds.lua`:**
+<Steps>
+  <Step title="Remove Otter-Shell keybinds">
+    Remove or comment (`--`) the following keybinds:
 
-#### Step 1: Remove `Otter-Shell` Keybinds
+    ```lua
+    hl.bind(mainMod .. " + " .. "D", hl.dsp.exec_cmd("otter-launcher"), { description = "Application Launcher" })
+    hl.bind(mainMod .. " + " .. "P", hl.dsp.exec_cmd("otter-screenshot"), { description = "Screenshot" })
+    hl.bind(mainMod .. " + " .. "SHIFT + P", hl.dsp.exec_cmd("otter-rec"), { description = "Screen Recorder" })
+    hl.bind(mainMod .. " + " .. "T", hl.dsp.exec_cmd("otter-transcribectl toggle"), { description = "Toggle Transcription" })
+    hl.bind(mainMod .. " + " .. "tab", hl.dsp.exec_cmd("otter-overview"), { description = "Show Overview" })
+    ```
+  </Step>
+  <Step title="Add Noctalia Shell variables">
+    At the top of the config file, add:
 
-Remove or comment (`--`) the following keybinds:
+    ```lua
+    local mainMod = "SUPER"
+    local ipc = "noctalia msg "
+    ```
+  </Step>
+  <Step title="Add Noctalia Shell keybinds">
+    Add the following keybinds:
 
-```lua
-hl.bind(mainMod .. " + " .. "D", hl.dsp.exec_cmd("otter-launcher"), { description = "Application Launcher" })
-hl.bind(mainMod .. " + " .. "P", hl.dsp.exec_cmd("otter-screenshot"), { description = "Screenshot" })
-hl.bind(mainMod .. " + " .. "SHIFT + P", hl.dsp.exec_cmd("otter-rec"), { description = "Screen Recorder" })
-hl.bind(mainMod .. " + " .. "T", hl.dsp.exec_cmd("otter-transcribectl toggle"), { description = "Toggle Transcription" })
-hl.bind(mainMod .. " + " .. "tab", hl.dsp.exec_cmd("otter-overview"), { description = "Show Overview" })
-```
+    ```lua
+    hl.bind(mainMod .. "+Space", hl.dsp.exec_cmd(ipc .. "panel-toggle launcher"))
+    hl.bind(mainMod .. "+S", hl.dsp.exec_cmd(ipc .. "panel-toggle control-center"))
+    hl.bind(mainMod .. "+comma", hl.dsp.exec_cmd(ipc .. "settings-toggle"))
+    hl.bind("ALT + Tab", hl.dsp.exec_cmd(ipc .. "window-switcher"))
+    hl.bind("PRINT", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
+    ```
+  </Step>
+</Steps>
 
-#### Step 2: Add Noctalia-Shell Variables
+### Audio keybinds
 
-At the top of the config file, add:
-
-```lua
-local mainMod = "SUPER"
-local ipc = "noctalia msg "
-```
-
-#### Step 3: Add Noctalia-Shell Keybinds
-
-Add the following keybinds:
-
-```lua
-hl.bind(mainMod .. "+Space", hl.dsp.exec_cmd(ipc .. "panel-toggle launcher"))
-hl.bind(mainMod .. "+S", hl.dsp.exec_cmd(ipc .. "panel-toggle control-center"))
-hl.bind(mainMod .. "+comma", hl.dsp.exec_cmd(ipc .. "settings-toggle"))
-hl.bind("ALT + Tab", hl.dsp.exec_cmd(ipc .. "window-switcher"))
-hl.bind("PRINT", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
-```
-
-### Audio Keybinds
-
-**Replace `Otter-Shell` audio bindings:**
+Replace the Otter-Shell audio bindings.
 
 Old:
+
 ```lua
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("otter-osd volume-up 5"), { locked = true, repeating = true, description = "Raise Volume" })
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("otter-osd volume-down 5"), { locked = true, repeating = true, description = "Lower Volume" })
@@ -116,17 +106,19 @@ hl.bind("XF86AudioMute", hl.dsp.exec_cmd("otter-osd volume-mute-toggle"), { lock
 ```
 
 New:
+
 ```lua
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd(ipc .. "volume-up"))
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd(ipc .. "volume-down"))
 hl.bind("XF86AudioMute", hl.dsp.exec_cmd(ipc .. "volume-mute"))
 ```
 
-### Brightness Keybinds
+### Brightness keybinds
 
-**Replace `Otter-Shell` brightness bindings:**
+Replace the Otter-Shell brightness bindings.
 
 Old:
+
 ```lua
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("otter-osd brightness-up 5"), { locked = true, repeating = true, description = "Brightness Up" })
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("otter-osd brightness-down 5"), { locked = true, repeating = true, description = "Brightness Down" })
@@ -134,20 +126,19 @@ hl.bind("Caps_Lock", hl.dsp.exec_cmd("otter-osd caps-lock"), { locked = true, de
 ```
 
 New:
+
 ```lua
 hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd(ipc .. "brightness-up"))
 hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd(ipc .. "brightness-down"))
 ```
 
----
+## Window rules
 
-## Window Rules
+Open `~/.config/hypr/windows.lua`.
 
-**Open your `~/.config/hypr/windows.lua`:**
+### Enable blur for Noctalia components
 
-### Enable Blur for Noctalia Components
-
-Add blur to Noctalia-Shell's bar, panels, dock, and notifications:
+Add blur to the Noctalia Shell bar, panels, dock, and notifications:
 
 ```lua
 --Noctalia blur
@@ -163,7 +154,7 @@ blur_popups = true,
 })
 ```
 
-### Noctalia-Shell Settings Window Rule
+### Noctalia settings window rule
 
 Configure the settings window appearance:
 
@@ -176,21 +167,18 @@ size = { 1080, 920 },
 })
 ```
 
-> 💡 **Additional Configuration:** Check out the official [Noctalia-Shell Wiki](https://docs.noctalia.dev/noctalia/compositor-settings/hyprland/) for additional window appearance and blur configuration options.
+<Note>See the official [Noctalia Shell Wiki](https://docs.noctalia.dev/noctalia/compositor-settings/hyprland/) for additional window appearance and blur configuration options.</Note>
 
----
+## Apply changes
 
-## Apply Changes
+Restart your Hyprland session for all changes to take effect. For a quick restart without logging out:
 
-**Restart your Hyprland session to see all changes take effect.**
-
-For a quick restart without logging out:
 ```bash
 hyprctl reload
 ```
 
----
+## Related pages
 
-## Related Guides
-
-* [**Wiki Home**](/index) — Complete PikaOS documentation hub
+| Page | What it covers |
+| --- | --- |
+| [Wiki Home](/index) | Complete PikaOS documentation hub |
