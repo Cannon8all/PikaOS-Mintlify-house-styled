@@ -4,120 +4,23 @@ sidebarTitle: "Introduction"
 description: "PikaOS is a modern Linux distribution built on Debian Sid, optimized for gaming, content creation, and daily use. It ships the latest drivers, kernel updates, and tools out of the box."
 ---
 
-PikaOS is a modern Linux distribution built on Debian Sid, optimized for gaming, content creation, and daily use. It gets you the latest drivers, kernel updates, and tools right out of the box.
+PikaOS is a rolling-release Linux distribution built on Debian Sid, optimized for gaming, content creation, and daily use. It ships an x86-64-v3/O3/LTO-optimized package repository, a custom performance kernel with CachyOS patches and switchable SCX schedulers, and a self-maintained graphics stack (latest Mesa, NVIDIA, ROCm, CUDA, OneAPI) so Windows games run out of the box.
 
-## Fast, up-to-date, rolling release
+New to PikaOS? Read this page, then follow the [Installation](#installation) section in order. Every page is listed exactly once, grouped by topic.
 
-With the latest drivers, kernel, gaming stack, development tools, and content creation apps, PikaOS gets you to the good part faster.
+## Get PikaOS
 
-<CardGroup cols={2}>
-  <Card title="Base" icon="box-open">
-    Debian Sid plus Deb Multimedia, curated, patched, and compiled together.
-  </Card>
-  <Card title="Packages" icon="hard-drive">
-    O3, LTO, and x86-64-v3 optimizations across repositories.
-  </Card>
-  <Card title="Kernel" icon="microchip">
-    Custom performance build with CachyOS patches and switchable SCX schedulers.
-  </Card>
-  <Card title="Graphics" icon="desktop">
-    Latest Mesa, NVIDIA, and full compute stacks including ROCm, CUDA, and OneAPI.
-  </Card>
-  <Card title="Installation" icon="wrench">
-    Install on XFS, Btrfs, or EXT4 — your choice.
-  </Card>
-  <Card title="Source" icon="code">
-    Open source: every package and tool lives on our Gitea.
-  </Card>
-</CardGroup>
+Download the edition and GPU variant that matches your hardware. Each edition comes in a Standard (open-source AMD/Intel drivers) and an NVIDIA (proprietary drivers pre-configured) ISO. See the [editions guide](/getting-started/editions) to choose.
 
-<Tip>
-The wiki covers installs, drivers, tools, and troubleshooting in detail.
-</Tip>
-
-## One versatile system
-
-PikaOS isn't a gaming skin over a stock distro. We maintain the kernel, graphics stack, repositories, and tools that make the whole machine easier to use.
-
-## Gaming support
-
-Steam, Wine, Gamescope, and MangoHud are supported out of the box, along with a wide range of controllers. Latest Mesa (AMD/Intel) and NVIDIA graphics drivers arrive through a stack we maintain ourselves.
-
-<CardGroup cols={2}>
-  <Card title="Out-of-box gaming" icon="gamepad">
-    Everything you need to play Windows games immediately.
-  </Card>
-  <Card title="Controller support" icon="keyboard">
-    Automatic detection and configuration for popular controllers.
-  </Card>
-  <Card title="Latest drivers" icon="microchip">
-    Up-to-date Mesa and NVIDIA drivers via our maintained stack.
-  </Card>
-</CardGroup>
-
-## Content creation
-
-Our Blender package ships with CUDA, OptiX, HIP, HIPRT, and OneAPI support. We package full ROCm, CUDA, and OneAPI stacks for compute work, and our OBS package includes game capture and stream-key support.
-
-<CardGroup cols={2}>
-  <Card title="Blender acceleration" icon="paintbrush">
-    Full acceleration support via CUDA, OptiX, and HIP.
-  </Card>
-  <Card title="Compute stacks" icon="memory">
-    Complete ROCm, CUDA, and OneAPI implementations.
-  </Card>
-  <Card title="Streaming" icon="terminal">
-    OBS with game capture and stream-key integration.
-  </Card>
-</CardGroup>
-
-## Pikman and CLI management
-
-Update `apt` and Flatpak with `pikman`, switch kernels and schedulers, manage GPU drivers, or do it all from the CLI. The useful choices are exposed; the chores are not.
-
-<CardGroup cols={2}>
-  <Card title="Package management" icon="download">
-    `apt` and Flatpak through the `pikman` tool.
-  </Card>
-  <Card title="Kernel switching" icon="microchip">
-    Choose your kernel version easily.
-  </Card>
-  <Card title="Scheduler selection" icon="wrench">
-    Switch between SCX schedulers for optimal performance.
-  </Card>
-  <Card title="GPU driver management" icon="desktop">
-    Full control over graphics drivers.
-  </Card>
-  <Card title="CLI access" icon="terminal">
-    All the same power is available through the command line.
-  </Card>
-</CardGroup>
-
-## System specifications
-
-| Component | Specification | Details |
-| --- | --- | --- |
-| Base | Debian Sid + Deb Multimedia | Curated, patched, compiled together |
-| Packages | O3, LTO, x86-64-v3 | Optimized across base repositories |
-| Kernel | Custom performance build | CachyOS patches and SCX schedulers |
-| Graphics | Mesa, NVIDIA, compute | Latest drivers with full compute stacks |
-| Installation options | XFS, Btrfs, EXT4 | Flexible filesystem choices |
-| Source code | Open source | Every package on the Gitea repository |
-
-## Related pages
-
-| Page | What it covers |
+| Edition | Download link |
 | --- | --- |
-| [Desktop editions](/getting-started/editions) | Choose the right desktop environment for your workflow |
-| [BIOS checklist](/getting-started/bios-checklist) | Prepare your system before installation |
-| [Installation overview](/installation/overview) | Complete installation methods and options |
-| [Post-install setup](/installation/post-install) | Essential first steps after installation |
-| [Pikman CLI](/system-basics/pikman-cli) | Command-line package management |
-| [PikaOS Device Manager](/system-basics/pikaos-device-manager) | Hardware and desktop detection |
-| [Gaming on PikaOS](/gaming/gaming-on-pikaos) | Gaming setup and Proton configuration |
-| [NVIDIA drivers](/hardware-and-drivers/nvidia-drivers) | GPU driver installation and management |
-| [What PikaOS changes from Debian](/advanced-and-internals/what-pikaos-changes-from-debian) | Technical overview of modifications |
-| [Default configuration](/advanced-and-internals/default-configuration) | Default system settings reference |
+| GNOME | [Download](https://pika-os.com/#editions) |
+| KDE Plasma | [Download](https://pika-os.com/#editions) |
+| Hyprland | [Download](https://pika-os.com/#editions) |
+| Niri | [Download](https://pika-os.com/#editions) |
+| COSMIC | [Download](https://pika-os.com/#editions) |
+
+Older NVIDIA GPU (GTX 10 / 900 / 750 Ti)? See the [NVIDIA 580 legacy driver setup](/hardware-and-drivers/nvidia-580-legacy-setup) for the special driver package.
 
 ## Quick start checklist
 
@@ -144,3 +47,127 @@ Before you begin, make sure you have:
 <Tip>
 A few minutes in the BIOS checklist now saves a failed install later.
 </Tip>
+
+## System specifications
+
+| Component | Specification | Details |
+| --- | --- | --- |
+| Base | Debian Sid + Deb Multimedia | Curated, patched, compiled together |
+| Packages | O3, LTO, x86-64-v3 | Optimized across base repositories |
+| Kernel | Custom performance build | CachyOS patches and SCX schedulers |
+| Graphics | Mesa, NVIDIA, compute | Latest drivers with full compute stacks |
+| Installation options | XFS, Btrfs, EXT4 | Flexible filesystem choices |
+| Source code | Open source | Every package on the Gitea repository |
+
+## Documentation
+
+### Getting started
+
+| Document | Description |
+| --- | --- |
+| [Introduction](/getting-started/intro) | What PikaOS is, core specifications, and quick-start checklist |
+| [Editions guide](/getting-started/editions) | Choose GNOME, KDE, Hyprland, Niri, or COSMIC |
+| [BIOS checklist](/getting-started/bios-checklist) | Prepare firmware before install: Secure Boot, CSM, SATA mode |
+
+### Installation
+
+Read in order: overview → prepare USB → install → post-install.
+
+| Document | Description |
+| --- | --- |
+| [Installation overview](/installation/overview) | What you need before installing, phase-by-phase summary |
+| [Preparing USB and booting](/installation/prepare-usb-and-boot) | Verify checksum, write ISO to USB, boot the installer |
+| [Guided installation](/installation/guided-install) | Step-by-step automated partitioning and install |
+| [Post-install setup](/installation/post-install) | First steps after installation: updates, repositories, wizard |
+| [Dual boot Windows](/installation/dual-boot-windows) | Install PikaOS alongside Windows |
+
+### System basics
+
+| Document | Description |
+| --- | --- |
+| [Pikman CLI](/system-basics/pikman-cli) | Command-line package management (`apt` + Flatpak) |
+| [Pikman GUI](/system-basics/pikman-gui) | Graphical software and update manager |
+| [Repositories](/system-basics/repositories) | Configure package sources: Nest, Raven/Pigeon, Parrot, Cockatiel |
+| [PikaOS Welcome app](/system-basics/pika-welcome) | First-boot configuration assistant |
+| [Kernel manager](/system-basics/kernel-manager) | Switch kernel versions and SCX schedulers |
+| [pika-paste](/system-basics/pika-paste) | Securely share logs and command output |
+| [Device manager](/system-basics/pikaos-device-manager) | Hardware detection and one-click driver management |
+
+### Hardware and drivers
+
+| Document | Description |
+| --- | --- |
+| [NVIDIA drivers](/hardware-and-drivers/nvidia-drivers) | Install and configure NVIDIA graphics |
+| [Intel and AMD drivers](/hardware-and-drivers/intel-amd-drivers) | Open-source driver setup and profiles |
+| [NVIDIA 580 legacy setup](/hardware-and-drivers/nvidia-580-legacy-setup) | Legacy GPU support (GTX 580 and similar) |
+
+### Gaming
+
+| Document | Description |
+| --- | --- |
+| [Gaming on PikaOS](/gaming/gaming-on-pikaos) | Overview, Proton, controllers, and launchers |
+| [falcond](/gaming/falcond) | falcon-mode daemon for handhelds |
+| [Falcon Gamemode](/gaming/falcon-gamemode) | Optimized game launch wrapper |
+| [NVIDIA DLSS switcher](/gaming/nvidia-dlss-switcher) | Per-game DLSS version control |
+| [AMD FSR4 switcher](/gaming/amd-fsr4-switcher) | Per-game FSR 4 control |
+
+### Customization
+
+| Document | Description |
+| --- | --- |
+| [GNOME layouts](/customization/gnome-layouts) | Tiling and layout extensions for GNOME |
+
+### Guides
+
+| Document | Description |
+| --- | --- |
+| [3rd-party Debian repositories](/guides/3rd-party-debian-repos) | Add external package sources safely |
+| [Automount disks](/guides/automount-disks) | Automatically mount secondary drives |
+| [CUPS printers](/guides/cups-printers) | Printer setup and troubleshooting |
+| [Secure Boot](/guides/secure-boot) | Running PikaOS with Secure Boot enabled |
+| [Snapshots with Snapper](/guides/snapper-btrfs) | Btrfs snapshot management |
+| [Chrooting from a live ISO](/guides/chrooting-from-a-live-iso) | Repair and recovery via chroot |
+| [Winboat](/guides/winboat) | Run Windows apps in a VM |
+| [Hyprland](/guides/hyprland-guide) | Compositor configuration and tiling workflows |
+| [Noctalia + Hyprland](/guides/noctalia-hyprland) | Preconfigured Noctalia setup for Hyprland |
+| [Niri](/guides/niri-guide) | Scrolling-tiling compositor configuration |
+| [Noctalia + Niri](/guides/noctalia-niri) | Preconfigured Noctalia setup for Niri |
+| [DualSense fix](/guides/dualsense-fix) | Fix DualSense controller pairing issues |
+
+### Common faults
+
+| Document | Description |
+| --- | --- |
+| [Common troubleshooting steps](/common-faults/common-troubleshooting-steps) | General troubleshooting flow before specific fixes |
+| [Blender title bars](/common-faults/blender-title-bars) | Fix missing window decorations in Blender |
+| [Booster LUKS crash](/common-faults/booster-scsi-luks-crash) | Resolve crash loop with Booster and LUKS |
+| [GTK3 themes don't stick](/common-faults/gtk3-themes-dont-stick) | Force GTK3 theme application |
+| [KWin RA24 freezing](/common-faults/kwin-ra24-freezing) | Workaround for Radeon RA24 freezes |
+| [LACT stuttering](/common-faults/lact-stuttering) | Fix stutter caused by LACT profiles |
+| [NVIDIA GSK crash](/common-faults/nvidia-gtk-gsk-crash) | Fix NVIDIA GSK renderer crashes |
+| [Suspend/wake fix](/common-faults/suspend-wake-fix) | Resolve suspend and wake failures |
+
+### Advanced and internals
+
+| Document | Description |
+| --- | --- |
+| [What PikaOS changes from Debian](/advanced-and-internals/what-pikaos-changes-from-debian) | Full list of distribution-level changes |
+| [Default configuration](/advanced-and-internals/default-configuration) | Default system settings and tweaks |
+| [Bootloader and initramfs](/advanced-and-internals/bootloader-and-initramfs) | Technical bootloader and initramfs details |
+| [Additions to Debian](/advanced-and-internals/additions) | Additional packages, tools, and repositories |
+
+### Contributing and community
+
+| Document | Description |
+| --- | --- |
+| [Getting involved](/getting-involved/overview) | All ways to participate: development, design, docs, community |
+| [Documentation guidelines](/getting-involved/documentation-guidelines) | Writing standards for wiki contributors |
+| [Translate with Weblate](/getting-involved/translate-weblate) | Localize PikaOS |
+| [Feedback and support](/getting-involved/feedback) | Report issues and suggest improvements |
+
+## Support
+
+- Website and downloads: [pika-os.com](https://pika-os.com)
+- Discord community: [discord.gg/Ky4tUXkMZE](https://discord.gg/Ky4tUXkMZE)
+- Source code and packages: [git.pika-os.com](https://git.pika-os.com)
+- Report a documentation problem: [Feedback and support](/getting-involved/feedback)
