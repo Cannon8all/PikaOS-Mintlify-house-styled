@@ -115,7 +115,7 @@ Choose how your home directory is structured relative to the system:
 
 | Option | Description | Best for |
 | --- | --- | --- |
-| No (all on root) | Single partition, no `/home` separation | Simple setups, small drives (<128GB) |
+| No (all on root) | Single partition, no `/home` separation | Simple setups, small drives (under 128GB) |
 | Yes, via subvolume | BTRFS subvolume for `/home`, system shares the disk | Users choosing BTRFS |
 | Yes, via partition | Separate physical partition for `/home` | Users wanting complete separation |
 
@@ -164,8 +164,8 @@ Choose how virtual memory (swap) is configured:
 | Option | Default | Description | Best for |
 | --- | --- | --- | --- |
 | None/Zram | Yes | Compressed RAM-based swap, no disk file | Most users, SSD longevity |
-| ½ System RAM | No | Swap file = 50% of installed RAM | Systems with <8GB RAM |
-| Equal to RAM | No | Swap file = 100% of installed RAM | Low-RAM systems (<4GB) |
+| ½ System RAM | No | Swap file = 50% of installed RAM | Systems with under 8GB RAM |
+| Equal to RAM | No | Swap file = 100% of installed RAM | Low-RAM systems (under 4GB) |
 | Custom size | No | Manual swap size in GB increments | Advanced users, specific needs |
 
 #### None/Zram (recommended default)
@@ -191,7 +191,7 @@ For most users, Zram is sufficient: it reduces wear on SSDs while providing fast
 
 Use traditional swap when:
 
-- The system has <8GB total RAM
+- The system has under 8GB total RAM
 - You need hibernation support (requires swap ≥ RAM size)
 - You run memory-intensive applications such as video editing or VMs
 - Specific software requires it
